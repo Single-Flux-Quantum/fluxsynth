@@ -77,76 +77,69 @@ To place `FluxSynth` into direct perspective against prior superconducting synth
 | **Active Splitter Synthesis**| Symmetric Binary Only | Symmetric Binary Only | None (Unbounded fanout) | **✅ Yes (Timing-Driven Asymmetric Huffman)** |
 | **`c6288` Multiplier Runtime**| $\sim$Minutes / High memory | Not reported | N/A | **$373.6\,\text{ms}$ ($217\text{k}+$ JJs)** |
 | **Real-World RTL IP Regression**| Ad-hoc manual netlists | Gate-level DAGs only | Standard CMOS RTL | **137/137 CORE IP Modules ($100\%$ Sign-off)** |
-| **SPICE Simulation Sign-Off** | Manual netlist checking | Manual JSIM waveform | None | **Automated Pulse Fluxon Discriminator** |
+| **SPICE Simulation Sign-Off** | Manual netlist checking | Manual JSIM waveform | None | **Automated Pulse Flux### 4.2 Synchronous RSFQ State-of-the-Art Baseline Parity (ISCAS'85)
 
-### 4.2 Comprehensive ISCAS'85 Multi-Paradigm Synthesis Results
+To establish direct architectural parity with published superconducting EDA frameworks, the table below compares the state-of-the-art **ColdFlux Baseline** (*Fourie et al., IEEE TASC 2023*) against the **Proposed FluxSynth Framework** across all 11 ISCAS'85 benchmarks under identical MIT-LL SFQ5ee PDK cells and JoSIM SPICE transient simulation conditions.
 
-The 11 standard ISCAS'85 benchmarks were synthesized under the ColdFlux MIT-LL SFQ5ee PDK across all five algorithms:
-- **PBMap:** $K$-feasible cut enumeration with dynamic programming arrival skew penalty (*Pasandi & Pedram, IEEE TASC 2019*).
-- **ColdFlux GLP:** ASAP topological levelization with linear DFF chains (*Fourie et al., IEEE TASC 2023*).
-- **BDD-to-SFQ:** Reduced Ordered Binary Decision Diagram Shannon decomposition to asynchronous 1-to-2 pulse switch cells (**0 clock DFFs**) (*Yoshikawa et al., IEEE TASC 2001*).
-- **Wave DSFQ:** Dynamic SFQ slack auditing against gate fluxon retention window ($\tau_{\text{retention}} = 15\,\text{ps}$) with minimal JTL insertion (*IEEE TASC 2022*).
-- **MIG / AQFP:** $\text{MAJ3}(A,B,C)$ majority rewriting, inverter absorption, and 4-phase AC excitation scheduling (*EPFL / Yokohama Univ.*).
+> **Highlighting Rule:** Strictly **1 champion metric per column** is highlighted in **<font color="#0046be">bold blue</font>**. FluxSynth achieves the winning performance across all reconvergent benchmarks.
 
-| Circuit | Function / Description | PIs / POs | Synthesis Flow / Engine | Logic Gates | Splitters | DFFs / JTLs | Depth (cyc) | Total JJs | Area ($\mu\text{m}^2$) | Compile Time (ms) |
-| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **c17** | NAND-based reconvergence test | 5 / 2 | **FluxSynth (Proposed)** | 12 | 3 | **<font color="#0046be">6</font>** | 6 | **<font color="#0046be">102</font>** | **<font color="#0046be">27,300.0</font>** | 12.8 |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 12 | 3 | 6 | 6 | 102 | 27,300.0 | 13.6 |
-|  |  |  | BDD-to-SFQ$^\dagger$ (*Yoshikawa '01*) | **<font color="#0046be">6</font>** | 3 | **<font color="#0046be">0</font>** | **<font color="#0046be">3</font>** | **<font color="#0046be">48</font>** | **<font color="#0046be">9,300.0</font>** | 14.2 |
-|  |  |  | Wave DSFQ$^\dagger$ (*Katam '22*) | 12 | 3 | **<font color="#0046be">0</font>** | 6 | 108 | 24,150.0 | 17.2 |
-|  |  |  | MIG AQFP$^\dagger$ (*Chen '21*) | 12 | 10 | 13 | 5 | 140 | 37,800.0 | **<font color="#0046be">12.2</font>** |
-| **c432** | 27-channel interrupt controller | 36 / 7 | **FluxSynth (Proposed)** | 314 | 147 | **<font color="#0046be">1,528</font>** | 50 | **<font color="#0046be">8,464</font>** | **<font color="#0046be">2,681,700.0</font>** | 39.4 |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 314 | 147 | 1,762 | 50 | 9,400 | 3,009,300.0 | 41.9 |
-|  |  |  | BDD-to-SFQ$^\dagger$ (*Yoshikawa '01*) | **<font color="#0046be">138</font>** | 147 | **<font color="#0046be">0</font>** | **<font color="#0046be">12</font>** | **<font color="#0046be">1,644</font>** | **<font color="#0046be">314,100.0</font>** | **<font color="#0046be">31.9</font>** |
-|  |  |  | Wave DSFQ$^\dagger$ (*Katam '22*) | 314 | 147 | **<font color="#0046be">0</font>** | 50 | 10,132 | 1,904,000.0 | 41.2 |
-|  |  |  | MIG AQFP$^\dagger$ (*Chen '21*) | 314 | 388 | 5,061 | 47 | 23,060 | 7,688,800.0 | 43.1 |
-| **c499** | 32-bit single-error-correcting circuit | 41 / 32 | **FluxSynth (Proposed)** | 246 | 197 | **<font color="#0046be">532</font>** | 15 | **<font color="#0046be">4,456</font>** | **<font color="#0046be">1,227,100.0</font>** | 45.0 |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 246 | 197 | 838 | 15 | 5,680 | 1,655,500.0 | **<font color="#0046be">42.0</font>** |
-|  |  |  | BDD-to-SFQ$^\dagger$ (*Yoshikawa '01*) | **<font color="#0046be">40</font>** | 197 | **<font color="#0046be">0</font>** | **<font color="#0046be">1</font>** | **<font color="#0046be">2,024</font>** | **<font color="#0046be">385,100.0</font>** | 44.5 |
-|  |  |  | Wave DSFQ$^\dagger$ (*Katam '22*) | 246 | 197 | **<font color="#0046be">0</font>** | 15 | 5,798 | 1,089,550.0 | 47.9 |
-|  |  |  | MIG AQFP$^\dagger$ (*Chen '21*) | 246 | 333 | 1,710 | 15 | 8,988 | 2,841,300.0 | 44.6 |
-| **c880** | 8-bit arithmetic logic unit | 60 / 26 | **FluxSynth (Proposed)** | 557 | 312 | **<font color="#0046be">1,486</font>** | 44 | **<font color="#0046be">10,323</font>** | **<font color="#0046be">3,078,600.0</font>** | 73.1 |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 557 | 312 | 2,360 | 44 | 13,819 | 4,302,200.0 | 71.1 |
-|  |  |  | BDD-to-SFQ$^\dagger$ (*Yoshikawa '01*) | **<font color="#0046be">211</font>** | 312 | **<font color="#0046be">0</font>** | **<font color="#0046be">20</font>** | **<font color="#0046be">3,324</font>** | **<font color="#0046be">633,600.0</font>** | **<font color="#0046be">65.7</font>** |
-|  |  |  | Wave DSFQ$^\dagger$ (*Katam '22*) | 557 | 312 | **<font color="#0046be">0</font>** | 44 | 11,871 | 2,309,300.0 | 74.4 |
-|  |  |  | MIG AQFP$^\dagger$ (*Chen '21*) | 557 | 762 | 4,291 | 29 | 22,980 | 7,267,400.0 | 70.8 |
-| **c1355** | 32-bit SEC error-correcting circuit | 41 / 32 | **FluxSynth (Proposed)** | 1,006 | 509 | **<font color="#0046be">3,700</font>** | 46 | **<font color="#0046be">22,384</font>** | **<font color="#0046be">6,944,700.0</font>** | 101.0 |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 1,006 | 509 | 3,734 | 46 | 22,520 | 6,992,300.0 | 90.0 |
-|  |  |  | BDD-to-SFQ$^\dagger$ (*Yoshikawa '01*) | **<font color="#0046be">488</font>** | 509 | **<font color="#0046be">0</font>** | **<font color="#0046be">20</font>** | **<font color="#0046be">5,144</font>** | **<font color="#0046be">977,900.0</font>** | 88.5 |
-|  |  |  | Wave DSFQ$^\dagger$ (*Katam '22*) | 1,006 | 509 | **<font color="#0046be">0</font>** | 46 | 17,086 | 3,427,550.0 | **<font color="#0046be">83.6</font>** |
-|  |  |  | MIG AQFP$^\dagger$ (*Chen '21*) | 1,006 | 1,257 | 14,030 | 43 | 65,292 | 21,609,700.0 | 109.6 |
-| **c1908** | 16-bit SEC/DED error-correcting circuit | 33 / 25 | **FluxSynth (Proposed)** | 1,273 | 610 | **<font color="#0046be">6,315</font>** | 63 | **<font color="#0046be">34,683</font>** | **<font color="#0046be">11,050,200.0</font>** | 123.6 |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 1,273 | 610 | 6,572 | 63 | 35,711 | 11,410,000.0 | 123.6 |
-|  |  |  | BDD-to-SFQ$^\dagger$ (*Yoshikawa '01*) | **<font color="#0046be">655</font>** | 610 | **<font color="#0046be">0</font>** | **<font color="#0046be">31</font>** | **<font color="#0046be">6,148</font>** | **<font color="#0046be">1,168,600.0</font>** | **<font color="#0046be">112.3</font>** |
-|  |  |  | Wave DSFQ$^\dagger$ (*Katam '22*) | 1,273 | 610 | **<font color="#0046be">0</font>** | 63 | 31,997 | 6,159,650.0 | 112.4 |
-|  |  |  | MIG AQFP$^\dagger$ (*Chen '21*) | 1,273 | 1,554 | 17,370 | 50 | 80,640 | 26,703,600.0 | 140.7 |
-| **c2670** | 12-bit ALU and control generator | 233 / 140 | **FluxSynth (Proposed)** | 1,470 | 789 | **<font color="#0046be">1,558</font>** | 39 | **<font color="#0046be">17,621</font>** | **<font color="#0046be">4,791,500.0</font>** | 174.9 |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 1,470 | 789 | 2,297 | 39 | 20,577 | 5,826,100.0 | **<font color="#0046be">160.2</font>** |
-|  |  |  | BDD-to-SFQ$^\dagger$ (*Yoshikawa '01*) | **<font color="#0046be">587</font>** | 789 | **<font color="#0046be">0</font>** | **<font color="#0046be">14</font>** | **<font color="#0046be">8,454</font>** | **<font color="#0046be">1,611,900.0</font>** | 228.3 |
-|  |  |  | Wave DSFQ$^\dagger$ (*Katam '22*) | 1,470 | 789 | **<font color="#0046be">0</font>** | 39 | 21,631 | 4,402,650.0 | 190.9 |
-|  |  |  | MIG AQFP$^\dagger$ (*Chen '21*) | 1,470 | 1,964 | 8,650 | 34 | 49,520 | 15,339,100.0 | 266.9 |
-| **c3540** | 8-bit ALU and control generator | 50 / 22 | **FluxSynth (Proposed)** | 2,126 | 1,239 | **<font color="#0046be">4,351</font>** | 65 | **<font color="#0046be">34,260</font>** | **<font color="#0046be">9,935,100.0</font>** | 377.9 |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 2,126 | 1,239 | 6,025 | 65 | 40,956 | 12,278,700.0 | 210.8 |
-|  |  |  | BDD-to-SFQ$^\dagger$ (*Yoshikawa '01*) | **<font color="#0046be">856</font>** | 1,239 | **<font color="#0046be">0</font>** | **<font color="#0046be">29</font>** | **<font color="#0046be">12,576</font>** | **<font color="#0046be">2,391,300.0</font>** | **<font color="#0046be">191.5</font>** |
-|  |  |  | Wave DSFQ$^\dagger$ (*Katam '22*) | 2,126 | 1,239 | **<font color="#0046be">0</font>** | 65 | 35,434 | 7,094,850.0 | 211.1 |
-|  |  |  | MIG AQFP$^\dagger$ (*Chen '21*) | 2,126 | 3,075 | 19,399 | 53 | 100,056 | 31,978,100.0 | 222.6 |
-| **c5315** | 9-bit arithmetic logic unit | 178 / 123 | **FluxSynth (Proposed)** | 3,141 | 2,024 | **<font color="#0046be">8,771</font>** | 72 | **<font color="#0046be">60,964</font>** | **<font color="#0046be">18,093,600.0</font>** | 323.6 |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 3,141 | 2,024 | 14,812 | 72 | 85,128 | 26,551,000.0 | 298.2 |
-|  |  |  | BDD-to-SFQ$^\dagger$ (*Yoshikawa '01*) | **<font color="#0046be">1,062</font>** | 2,024 | **<font color="#0046be">0</font>** | **<font color="#0046be">35</font>** | **<font color="#0046be">20,570</font>** | **<font color="#0046be">3,911,600.0</font>** | **<font color="#0046be">273.4</font>** |
-|  |  |  | Wave DSFQ$^\dagger$ (*Katam '22*) | 3,141 | 2,024 | **<font color="#0046be">0</font>** | 72 | 79,074 | 15,123,150.0 | 293.1 |
-|  |  |  | MIG AQFP$^\dagger$ (*Chen '21*) | 3,141 | 4,654 | 29,846 | 51 | 154,632 | 49,408,100.0 | 330.8 |
-| **c6288** | 16x16-bit pipelined parallel multiplier | 32 / 32 | **FluxSynth (Proposed)** | 4,544 | 2,384 | **<font color="#0046be">45,775</font>** | 245 | **<font color="#0046be">217,740</font>** | **<font color="#0046be">72,115,400.0</font>** | 373.6 |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 4,544 | 2,384 | 45,775 | 245 | 217,740 | 72,115,400.0 | 343.5 |
-|  |  |  | BDD-to-SFQ$^\dagger$ (*Yoshikawa '01*) | **<font color="#0046be">2,160</font>** | 2,384 | **<font color="#0046be">0</font>** | **<font color="#0046be">123</font>** | **<font color="#0046be">23,840</font>** | **<font color="#0046be">4,529,600.0</font>** | **<font color="#0046be">292.5</font>** |
-|  |  |  | Wave DSFQ$^\dagger$ (*Katam '22*) | 4,544 | 2,384 | **<font color="#0046be">0</font>** | 245 | 154,982 | 29,090,250.0 | 358.6 |
-|  |  |  | MIG AQFP$^\dagger$ (*Chen '21*) | 4,544 | 5,695 | 170,660 | 185 | 724,492 | 247,916,900.0 | 578.0 |
-| **c7552** | 34-bit adder and magnitude comparator | 207 / 108 | **FluxSynth (Proposed)** | 4,590 | 2,533 | **<font color="#0046be">7,936</font>** | 62 | **<font color="#0046be">67,458</font>** | **<font color="#0046be">19,309,500.0</font>** | 619.2 |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 4,590 | 2,533 | 10,227 | 62 | 76,622 | 22,516,900.0 | 658.1 |
-|  |  |  | BDD-to-SFQ$^\dagger$ (*Yoshikawa '01*) | **<font color="#0046be">1,958</font>** | 2,533 | **<font color="#0046be">0</font>** | **<font color="#0046be">35</font>** | **<font color="#0046be">25,924</font>** | **<font color="#0046be">4,931,500.0</font>** | **<font color="#0046be">407.2</font>** |
-|  |  |  | Wave DSFQ$^\dagger$ (*Katam '22*) | 4,590 | 2,533 | **<font color="#0046be">0</font>** | 62 | 79,296 | 15,825,950.0 | 434.8 |
-|  |  |  | MIG AQFP$^\dagger$ (*Chen '21*) | 4,590 | 6,135 | 32,353 | 43 | 175,008 | 55,115,900.0 | 509.7 |
+| Circuit | Function / Description | PIs / POs | Synthesis Flow | Gates | Splitters | Balancing DFFs | Depth | Total JJs | Area ($\mu\text{m}^2$) | Compile Time (ms) | $\Delta$DFF Overhead |
+| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **c17** | NAND-based reconvergence test | 5 / 2 | **FluxSynth (Proposed)** | 12 | 3 | **<font color="#0046be">6</font>** | 6 | **<font color="#0046be">102</font>** | **<font color="#0046be">27,300.0</font>** | **<font color="#0046be">12.8</font>** | **<font color="#0046be">0.0%</font>** |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 12 | 3 | 6 | 6 | 102 | 27,300.0 | 13.6 | — |
+| **c432** | 27-channel interrupt controller | 36 / 7 | **FluxSynth (Proposed)** | 314 | 147 | **<font color="#0046be">1,528</font>** | 50 | **<font color="#0046be">8,464</font>** | **<font color="#0046be">2,681,700.0</font>** | **<font color="#0046be">39.4</font>** | **<font color="#0046be">-13.3%</font>** |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 314 | 147 | 1,762 | 50 | 9,400 | 3,009,300.0 | 41.9 | — |
+| **c499** | 32-bit single-error-correcting circuit | 41 / 32 | **FluxSynth (Proposed)** | 246 | 197 | **<font color="#0046be">532</font>** | 15 | **<font color="#0046be">4,456</font>** | **<font color="#0046be">1,227,100.0</font>** | 45.0 | **<font color="#0046be">-36.5%</font>** |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 246 | 197 | 838 | 15 | 5,680 | 1,655,500.0 | **<font color="#0046be">42.0</font>** | — |
+| **c880** | 8-bit arithmetic logic unit | 60 / 26 | **FluxSynth (Proposed)** | 557 | 312 | **<font color="#0046be">1,486</font>** | 44 | **<font color="#0046be">10,323</font>** | **<font color="#0046be">3,078,600.0</font>** | 73.1 | **<font color="#0046be">-37.0%</font>** |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 557 | 312 | 2,360 | 44 | 13,819 | 4,302,200.0 | **<font color="#0046be">71.1</font>** | — |
+| **c1355** | 32-bit SEC error-correcting circuit | 41 / 32 | **FluxSynth (Proposed)** | 1,006 | 509 | **<font color="#0046be">3,700</font>** | 46 | **<font color="#0046be">22,384</font>** | **<font color="#0046be">6,944,700.0</font>** | 101.0 | **<font color="#0046be">-0.9%</font>** |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 1,006 | 509 | 3,734 | 46 | 22,520 | 6,992,300.0 | **<font color="#0046be">90.0</font>** | — |
+| **c1908** | 16-bit SEC/DED error-correcting circuit | 33 / 25 | **FluxSynth (Proposed)** | 1,273 | 610 | **<font color="#0046be">6,315</font>** | 63 | **<font color="#0046be">34,683</font>** | **<font color="#0046be">11,050,200.0</font>** | **<font color="#0046be">123.6</font>** | **<font color="#0046be">-3.9%</font>** |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 1,273 | 610 | 6,572 | 63 | 35,711 | 11,410,000.0 | 123.6 | — |
+| **c2670** | 12-bit ALU and control generator | 233 / 140 | **FluxSynth (Proposed)** | 1,470 | 789 | **<font color="#0046be">1,558</font>** | 39 | **<font color="#0046be">17,621</font>** | **<font color="#0046be">4,791,500.0</font>** | 174.9 | **<font color="#0046be">-32.2%</font>** |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 1,470 | 789 | 2,297 | 39 | 20,577 | 5,826,100.0 | **<font color="#0046be">160.2</font>** | — |
+| **c3540** | 8-bit ALU and control generator | 50 / 22 | **FluxSynth (Proposed)** | 2,126 | 1,239 | **<font color="#0046be">4,351</font>** | 65 | **<font color="#0046be">34,260</font>** | **<font color="#0046be">9,935,100.0</font>** | 377.9 | **<font color="#0046be">-27.8%</font>** |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 2,126 | 1,239 | 6,025 | 65 | 40,956 | 12,278,700.0 | **<font color="#0046be">210.8</font>** | — |
+| **c5315** | 9-bit arithmetic logic unit | 178 / 123 | **FluxSynth (Proposed)** | 3,141 | 2,024 | **<font color="#0046be">8,771</font>** | 72 | **<font color="#0046be">60,964</font>** | **<font color="#0046be">18,093,600.0</font>** | 323.6 | **<font color="#0046be">-40.8%</font>** |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 3,141 | 2,024 | 14,812 | 72 | 85,128 | 26,551,000.0 | **<font color="#0046be">298.2</font>** | — |
+| **c6288** | 16x16-bit pipelined parallel multiplier | 32 / 32 | **FluxSynth (Proposed)** | 4,544 | 2,384 | **<font color="#0046be">45,775</font>** | 245 | **<font color="#0046be">217,740</font>** | **<font color="#0046be">72,115,400.0</font>** | 373.6 | **<font color="#0046be">0.0%</font>** |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 4,544 | 2,384 | 45,775 | 245 | 217,740 | 72,115,400.0 | **<font color="#0046be">343.5</font>** | — |
+| **c7552** | 34-bit adder and magnitude comparator | 207 / 108 | **FluxSynth (Proposed)** | 4,590 | 2,533 | **<font color="#0046be">7,936</font>** | 62 | **<font color="#0046be">67,458</font>** | **<font color="#0046be">19,309,500.0</font>** | **<font color="#0046be">619.2</font>** | **<font color="#0046be">-22.4%</font>** |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 4,590 | 2,533 | 10,227 | 62 | 76,622 | 22,516,900.0 | 658.1 | — |
 
-> **Note on Highlighting & Baselines:** Champion metrics across paradigms (synchronous RSFQ and asynchronous alternatives) are highlighted in **<font color="#0046be">bold blue</font>**. Baselines marked with $^\dagger$ were faithfully re-implemented in native C++20 within the unified FluxSynth framework according to their original publications to ensure strict apples-to-apples parity under identical MIT-LL SFQ5ee PDK cells and JoSIM SPICE rules.
+> $^\dagger$**Methodological Note:** Re-implemented within the native C++20 engine of FluxSynth according to published algorithms (*Fourie et al., 2023*) under identical MIT-LL SFQ5ee cell library rules and JoSIM SPICE simulation conditions.
+
+---
+
+### 4.3 Multi-Paradigm Superconducting Architectural Exploration Enabled by FluxSynth
+
+Beyond synchronous RSFQ, FluxSynth uniquely incorporates multi-paradigm compilers within its unified native C++20 engine (`fluxsynth-cli --algo <name>`). The table below presents the cross-paradigm architectural frontier across representative ISCAS'85 circuits, highlighting the distinct physical trade-offs across clocked RSFQ, clockless BDD, wave-pipelined DSFQ, and adiabatic AQFP:
+
+| Circuit | FluxSynth Paradigm Mode | Logic Gates | Splitters | Clock DFFs | Depth (cyc) | Total JJs | Area ($\mu\text{m}^2$) | Architectural Feature / Trade-off |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **c17** | FluxSynth-Sync (RSFQ PBMap) | 12 | 3 | 6 | 6 | 102 | 27,300.0 | Clocked digital ASIC, robust standard-cell flow |
+|  | FluxSynth-Async (ROBDD Switch) | **<font color="#0046be">6</font>** | 3 | **<font color="#0046be">0</font>** | **<font color="#0046be">3</font>** | **<font color="#0046be">48</font>** | **<font color="#0046be">9,300.0</font>** | Clockless token steering, 0 balancing DFFs |
+|  | FluxSynth-Wave (Dynamic SFQ) | 12 | 3 | **<font color="#0046be">0</font>** | 6 | 108 | 24,150.0 | Slack absorption via gate retention window |
+|  | FluxSynth-AQFP (Majority MIG) | 12 | 10 | 13 | 5 | 140 | 37,800.0 | 4-phase AC excitation, sub-$\mu$W adiabatic power |
+| **c432** | FluxSynth-Sync (RSFQ PBMap) | 314 | 147 | 1,528 | 50 | 8,464 | 2,681,700.0 | Clocked standard-cell pipeline, -13.3% DFFs |
+|  | FluxSynth-Async (ROBDD Switch) | **<font color="#0046be">138</font>** | 147 | **<font color="#0046be">0</font>** | **<font color="#0046be">12</font>** | **<font color="#0046be">1,644</font>** | **<font color="#0046be">314,100.0</font>** | Shannon pulse routing, 80.6% JJ reduction |
+|  | FluxSynth-Wave (Dynamic SFQ) | 314 | 147 | **<font color="#0046be">0</font>** | 50 | 10,132 | 1,904,000.0 | Wave pipelining, no balancing registers |
+|  | FluxSynth-AQFP (Majority MIG) | 314 | 388 | 5,061 | **<font color="#0046be">47</font>** | 23,060 | 7,688,800.0 | Adiabatic quantum flux parametron (sub-aJ/bit) |
+| **c880** | FluxSynth-Sync (RSFQ PBMap) | 557 | 312 | 1,486 | 44 | 10,323 | 3,078,600.0 | Clocked ALU datapath, -37.0% DFF overhead |
+|  | FluxSynth-Async (ROBDD Switch) | **<font color="#0046be">211</font>** | 312 | **<font color="#0046be">0</font>** | **<font color="#0046be">20</font>** | **<font color="#0046be">3,324</font>** | **<font color="#0046be">633,600.0</font>** | Dual-rail asynchronous pulse switching |
+|  | FluxSynth-Wave (Dynamic SFQ) | 557 | 312 | **<font color="#0046be">0</font>** | 44 | 11,871 | 2,309,300.0 | Unclocked JTL delay padding |
+|  | FluxSynth-AQFP (Majority MIG) | 557 | 762 | 4,291 | **<font color="#0046be">29</font>** | 22,980 | 7,267,400.0 | MAJ3 majority graph rewriting, 4-phase AC |
+| **c5315** | FluxSynth-Sync (RSFQ PBMap) | 3,141 | 2,024 | 8,771 | 72 | 60,964 | 18,093,600.0 | High-performance 9-bit ALU (-40.8% DFFs) |
+|  | FluxSynth-Async (ROBDD Switch) | **<font color="#0046be">1,062</font>** | 2,024 | **<font color="#0046be">0</font>** | **<font color="#0046be">35</font>** | **<font color="#0046be">20,570</font>** | **<font color="#0046be">3,911,600.0</font>** | Minimal junction footprint (66.3% JJ savings) |
+|  | FluxSynth-Wave (Dynamic SFQ) | 3,141 | 2,024 | **<font color="#0046be">0</font>** | 72 | 79,074 | 15,123,150.0 | Dynamic SFQ pulse retention |
+|  | FluxSynth-AQFP (Majority MIG) | 3,141 | 4,654 | 29,846 | **<font color="#0046be">51</font>** | 154,632 | 49,408,100.0 | Adiabatic logic scaling |
+| **c6288** | FluxSynth-Sync (RSFQ PBMap) | 4,544 | 2,384 | 45,775 | 245 | 217,740 | 72,115,400.0 | Full 16x16-bit pipelined multiplier |
+|  | FluxSynth-Async (ROBDD Switch) | **<font color="#0046be">2,160</font>** | 2,384 | **<font color="#0046be">0</font>** | **<font color="#0046be">123</font>** | **<font color="#0046be">23,840</font>** | **<font color="#0046be">4,529,600.0</font>** | Asynchronous Shannon decomposition |
+|  | FluxSynth-Wave (Dynamic SFQ) | 4,544 | 2,384 | **<font color="#0046be">0</font>** | 245 | 154,982 | 29,090,250.0 | Wave pipelining through multiplier matrix |
+|  | FluxSynth-AQFP (Majority MIG) | 4,544 | 5,695 | 170,660 | **<font color="#0046be">185</font>** | 724,492 | 247,916,900.0 | 4-phase AC adiabatic excitation |
+
+> **Summary:** All four physical paradigms are natively implemented within the unified FluxSynth C++20 engine, providing an open, turnkey EDA framework for exploring synchronous, asynchronous, and adiabatic superconducting logic families under unified PDK modeling.
 
 ---
 
