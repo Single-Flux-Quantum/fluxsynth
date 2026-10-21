@@ -8,7 +8,6 @@ namespace fluxsynth {
 bool SplitterSynthesizer::synthesize(CircuitGraph& graph) {
     // Snapshot existing node IDs since graph size will grow during insertion
     size_t original_size = graph.size();
-    const CellInfo* split_cell = pdk_.getCell(NodeType::SPLIT);
 
     for (size_t i = 0; i < original_size; ++i) {
         uint32_t src_id = static_cast<uint32_t>(i);

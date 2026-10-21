@@ -9,12 +9,6 @@ bool PathBalancer::balance(CircuitGraph& graph, BalancerStats* stats) {
         *stats = BalancerStats{};
     }
 
-    const CellInfo* dff_cell = pdk_.getCell(NodeType::DFF);
-    double delay = dff_cell ? dff_cell->delay_ps : 7.5;
-    double area = dff_cell ? dff_cell->area_um2 : 1400.0;
-    uint32_t jjs = dff_cell ? dff_cell->num_jjs : 4;
-    std::string cell_name = dff_cell ? dff_cell->name : "DFFT";
-
     // 1. Initial levelization
     graph.computeLevels();
 

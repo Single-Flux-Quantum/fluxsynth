@@ -46,10 +46,13 @@ public:
     LogicNode& getNode(uint32_t id) { return nodes_.at(id); }
     const LogicNode& getNode(uint32_t id) const { return nodes_.at(id); }
     size_t size() const { return nodes_.size(); }
+    size_t numNodes() const { return nodes_.size(); }
     const std::vector<LogicNode>& getNodes() const { return nodes_; }
 
     const std::vector<uint32_t>& getPIs() const { return primary_inputs_; }
     const std::vector<uint32_t>& getPOs() const { return primary_outputs_; }
+    const std::vector<uint32_t>& getPrimaryOutputs() const { return primary_outputs_; }
+    uint32_t getMaxLevel() const { return computeStats().logic_depth; }
 
     std::optional<uint32_t> findNodeByName(const std::string& name) const;
 

@@ -23,7 +23,8 @@ enum class NodeType : uint16_t {
     DFF,          // Delay Flip-Flop (GLP pipeline register)
     TFF,          // Toggle Flip-Flop
     SPLIT,        // 1-to-2 Active Superconducting Splitter
-    JTL           // Josephson Transmission Line delay buffer
+    JTL,          // Josephson Transmission Line delay buffer
+    BDD_SWITCH    // Asynchronous RSFQ BDD 1-to-2 switch cell
 };
 
 inline const char* nodeTypeToString(NodeType type) {
@@ -42,6 +43,7 @@ inline const char* nodeTypeToString(NodeType type) {
         case NodeType::TFF: return "TFF";
         case NodeType::SPLIT: return "SPLIT";
         case NodeType::JTL: return "JTL";
+        case NodeType::BDD_SWITCH: return "BDD_SWITCH";
         default: return "UNKNOWN";
     }
 }

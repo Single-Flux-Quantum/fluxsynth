@@ -68,12 +68,52 @@ Evaluated against the **EPFL SCE-benchmarks** (21 ISCAS circuits + 18 MCNC circu
 
 ---
 
-## Planned CLI Usage
+## Synthesis Engines & Algorithms
+
+`FluxSynth` provides a unified CLI supporting 5 primary superconducting synthesis paradigms:
+
+| Option | Algorithm | Key Publication | Strategy |
+| :--- | :--- | :--- | :--- |
+| `--algo pbmap` | **PBMap Engine** | *IEEE TASC* 2019 | $K$-feasible cut enumeration with dynamic programming path-balancing cost metric |
+| `--algo coldfux` | **ColdFlux / SFQmap** | *IEEE TASC* 2023 | Gate-Level Pipelining (GLP) topological equalization with DFF chains |
+| `--algo bdd` | **BDD-to-SFQ Mapper** | *IEEE TASC* 2001 | ROBDD Shannon decomposition to asynchronous 1-to-2 pulse switch cells (**0 DFFs**) |
+| `--algo dsfq` | **Wave-Pipelined DSFQ** | *IEEE TASC* 2022 | Clockless Dynamic SFQ slack auditing against gate retention window $\tau_{\text{retention}}$ |
+| `--algo mig` | **MIG / AQFP Flow** | *IWLS / DAC* 2022 | $\text{MAJ3}(A, B, C)$ majority rewriting, polarity absorption & 4-phase AC excitation scheduling |
+
+---
+
+## CLI Usage
 
 ```bash
-# Run full synthesis flow from behavioral Verilog to balanced AQFP netlist
-fluxsynth -i alu.v -o alu_synth.v --target aqfp --pdk mitll_sfq5ee --balance milp
+# Synthesize an ISCAS'85 benchmark using PBMap (K-feasible cut path balancing)
+fluxsynth-cli -i ../../projects/iscas85/verilog/c17.v -o c17_pbmap.cir --algo pbmap --pdk mitll_sfq5ee
 
-# Run MIG logic optimization and export statistics
-fluxsynth --opt mig --stats -i c432.v
+# Synthesize using asynchronous BDD pulse-switch logic (zero GLP clock DFFs)
+fluxsynth-cli -i ../../projects/iscas85/verilog/c17.v -o c17_bdd.cir --algo bdd
+
+# Synthesize using Wave-Pipelined DSFQ (retention-window audited slack)
+fluxsynth-cli -i ../../projects/iscas85/verilog/c17.v -o c17_dsfq.cir --algo dsfq
+
+# Synthesize for AQFP with Majority-Inverter Graph rewriting and 4-phase AC clocking
+fluxsynth-cli -i ../../projects/iscas85/verilog/c17.v -o c17_mig.cir --algo mig
+
+# Synthesize a parameterized Brent-Kung adder from projects/core
+fluxsynth-cli -i ../../projects/core/arithmetic/adder/configurable_brent_kung_adder.v -o bk4.cir --width 4
+```
+
+---
+
+## Building and Testing
+
+`FluxSynth` uses modern C++20 and CMake:
+
+```powershell
+# Configure with Ninja and Clang++ (or MSVC / GCC)
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+# Compile core library, CLI, and test suite
+cmake --build build
+
+# Run unit tests (100% passing)
+.\build\test_fluxsynth.exe
 ```

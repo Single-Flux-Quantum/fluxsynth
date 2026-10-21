@@ -239,29 +239,23 @@ bool VerilogParser::parseInternal(const std::string& cleaned_content, CircuitGra
         }
     }
 
-    std::regex port_regex(R"((input|output)\s+(?:wire\s+)?(?:\[([^\]]+)\]\s+)?([A-Za-z_][A-Za-z0-9_]*))");
-    auto port_begin = std::sregex_iterator(cleaned_content.begin(), cleaned_content.end(), port_regex);
-    auto port_end = std::sregex_iterator();
-
     std::vector<std::string> po_names;
-    int port_matches = 0;
 
-    for (auto it = port_begin; it != port_end; ++it) {
-        port_matches++;
-        std::string direction = (*it)[1];
-        std::string range_str = (*it)[2];
-        std::string port_name = (*it)[3];
+    // Helper lambda to register an input or output port
+    auto registerPort = [&](const std::string& direction, const std::string& range_str, const std::string& port_name) {
+        if (port_name.empty() || port_name == "wire" || port_name == "reg") return;
 
         if (range_str.empty()) {
-            // Scalar 1-bit port
             if (direction == "input") {
-                uint32_t id = graph.addPI(port_name);
-                net_map[port_name] = id;
+                if (net_map.find(port_name) == net_map.end()) {
+                    net_map[port_name] = graph.addPI(port_name);
+                }
             } else {
-                po_names.push_back(port_name);
+                if (std::find(po_names.begin(), po_names.end(), port_name) == po_names.end()) {
+                    po_names.push_back(port_name);
+                }
             }
         } else {
-            // Bus port [MSB:LSB]
             size_t colon_pos = range_str.find(':');
             int msb = 0;
             int lsb = 0;
@@ -273,13 +267,123 @@ bool VerilogParser::parseInternal(const std::string& cleaned_content, CircuitGra
             for (int bit = lsb; (step == 1 ? bit <= msb : bit >= msb); bit += step) {
                 std::string bit_name = port_name + "[" + std::to_string(bit) + "]";
                 if (direction == "input") {
-                    uint32_t id = graph.addPI(bit_name);
-                    net_map[bit_name] = id;
+                    if (net_map.find(bit_name) == net_map.end()) {
+                        net_map[bit_name] = graph.addPI(bit_name);
+                    }
                 } else {
-                    po_names.push_back(bit_name);
+                    if (std::find(po_names.begin(), po_names.end(), bit_name) == po_names.end()) {
+                        po_names.push_back(bit_name);
+                    }
                 }
             }
         }
+    };
+
+    // Pass A: Non-ANSI semicolon-terminated declaration lists (e.g. input N1, N2, N3; output N22, N23;)
+    std::regex non_ansi_regex(R"(\b(input|output)\s+(?:wire\s+)?(?:\[([^\]]+)\]\s+)?([A-Za-z_][A-Za-z0-9_]*(?:\s*,\s*[A-Za-z_][A-Za-z0-9_]*)+)\s*;)");
+    for (auto it = std::sregex_iterator(cleaned_content.begin(), cleaned_content.end(), non_ansi_regex); it != std::sregex_iterator(); ++it) {
+        std::string direction = (*it)[1];
+        std::string range_str = (*it)[2];
+        std::string sig_list = (*it)[3];
+
+        std::stringstream ss(sig_list);
+        std::string item;
+        while (std::getline(ss, item, ',')) {
+            size_t first = item.find_first_not_of(" \t\r\n");
+            size_t last = item.find_last_not_of(" \t\r\n");
+            if (first != std::string::npos && last != std::string::npos) {
+                registerPort(direction, range_str, item.substr(first, last - first + 1));
+            }
+        }
+    }
+
+    // Pass B: ANSI individual port headers (e.g. input wire [DATA_WIDTH-1:0] a, input wire cin)
+    std::regex ansi_regex(R"(\b(input|output)\s+(?:wire\s+)?(?:\[([^\]]+)\]\s+)?([A-Za-z_][A-Za-z0-9_]*)\b)");
+    for (auto it = std::sregex_iterator(cleaned_content.begin(), cleaned_content.end(), ansi_regex); it != std::sregex_iterator(); ++it) {
+        std::string direction = (*it)[1];
+        std::string range_str = (*it)[2];
+        std::string port_name = (*it)[3];
+        registerPort(direction, range_str, port_name);
+    }
+
+    // 2.5 Handle structural gate primitives (and, nand, or, nor, xor, xnor, not, buf)
+    std::regex gate_regex(R"(\b(and|nand|or|nor|xor|xnor|not|buf)\s+(?:[A-Za-z_][A-Za-z0-9_]*\s*)?\(([^)]+)\);)");
+    auto gate_begin = std::sregex_iterator(cleaned_content.begin(), cleaned_content.end(), gate_regex);
+    for (auto it = gate_begin; it != std::sregex_iterator(); ++it) {
+        std::string gate_type = (*it)[1];
+        std::string pin_list_str = (*it)[2];
+
+        std::stringstream ss(pin_list_str);
+        std::string pin;
+        std::vector<std::string> pins;
+        while (std::getline(ss, pin, ',')) {
+            size_t first = pin.find_first_not_of(" \t\r\n");
+            size_t last = pin.find_last_not_of(" \t\r\n");
+            if (first != std::string::npos && last != std::string::npos) {
+                pins.push_back(pin.substr(first, last - first + 1));
+            }
+        }
+        if (pins.size() < 2) continue;
+
+        std::string out_pin = pins[0];
+        std::vector<uint32_t> in_node_ids;
+
+        for (size_t p = 1; p < pins.size(); ++p) {
+            std::string in_pin = pins[p];
+            auto n_it = net_map.find(in_pin);
+            if (n_it != net_map.end()) {
+                in_node_ids.push_back(n_it->second);
+            } else {
+                uint32_t wire_id = graph.addNode(NodeType::WIRE, in_pin);
+                net_map[in_pin] = wire_id;
+                in_node_ids.push_back(wire_id);
+            }
+        }
+
+        uint32_t gate_out_id = 0;
+        if (gate_type == "not") {
+            gate_out_id = graph.addNode(NodeType::NOT, out_pin);
+            graph.addEdge(in_node_ids[0], gate_out_id);
+        } else if (gate_type == "buf") {
+            gate_out_id = graph.addNode(NodeType::WIRE, out_pin);
+            graph.addEdge(in_node_ids[0], gate_out_id);
+        } else {
+            NodeType base_type = NodeType::AND2;
+            bool invert_out = false;
+            if (gate_type == "and") base_type = NodeType::AND2;
+            else if (gate_type == "nand") { base_type = NodeType::AND2; invert_out = true; }
+            else if (gate_type == "or") base_type = NodeType::OR2;
+            else if (gate_type == "nor") { base_type = NodeType::OR2; invert_out = true; }
+            else if (gate_type == "xor") base_type = NodeType::XOR2;
+            else if (gate_type == "xnor") { base_type = NodeType::XOR2; invert_out = true; }
+
+            uint32_t curr = in_node_ids[0];
+            for (size_t p = 1; p < in_node_ids.size(); ++p) {
+                uint32_t g_id = graph.addNode(base_type, (p == in_node_ids.size() - 1 && !invert_out) ? out_pin : "");
+                graph.addEdge(curr, g_id);
+                graph.addEdge(in_node_ids[p], g_id);
+                curr = g_id;
+            }
+            if (invert_out) {
+                uint32_t not_id = graph.addNode(NodeType::NOT, out_pin);
+                graph.addEdge(curr, not_id);
+                gate_out_id = not_id;
+            } else {
+                gate_out_id = curr;
+            }
+        }
+
+        auto existing = net_map.find(out_pin);
+        if (existing != net_map.end()) {
+            uint32_t old_wire_id = existing->second;
+            if (graph.getNode(old_wire_id).type == NodeType::WIRE && old_wire_id != gate_out_id) {
+                for (uint32_t fo : graph.getNode(old_wire_id).fanout) {
+                    graph.addEdge(gate_out_id, fo);
+                }
+            }
+        }
+        net_map[out_pin] = gate_out_id;
+        graph.getNode(gate_out_id).name = out_pin;
     }
 
     // 3. Handle unrolled generate loops: for (i = 0; i < DATA_WIDTH; i = i + 1) begin ... end
