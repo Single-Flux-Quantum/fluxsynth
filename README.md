@@ -18,16 +18,20 @@
 fluxsynth/
 ├── bin/
 │   ├── fluxsynth-cli.exe    # Precompiled standalone synthesis executable (Windows x64)
-│   └── test_fluxsynth.exe   # Precompiled regression test runner (Windows x64)
+│   ├── test_fluxsynth.exe   # Precompiled regression test runner (Windows x64)
+│   ├── fluxsynth-cli        # Precompiled standalone synthesis executable (Linux / Unix x86_64)
+│   └── test_fluxsynth       # Precompiled regression test runner (Linux / Unix x86_64)
 ├── circuits/                # Sample superconducting test netlists
 │   ├── c17.v                # ISCAS'85 c17 Verilog benchmark
 │   ├── c17_mitll.cir        # Mapped SPICE netlist
 │   ├── adder1_mitll.cir     # 1-bit full adder SPICE netlist
+│   ├── c432_mitll.cir       # Pipelined ISCAS c432 benchmark SPICE netlist
 │   └── mitll_sfq5ee_cells.inc # MIT-LL SFQ5ee standard cell definitions
 ├── docs/                    # Architectural figures and synthesis reports
 │   ├── REPORT.md            # Comprehensive empirical synthesis benchmark report
 │   └── figures/             # High-resolution benchmark comparison plots
 ├── run_samples.bat          # 1-Click sample synthesis for Windows
+├── run_samples.sh           # 1-Click sample synthesis for Linux / macOS
 ├── LICENSE                  # MIT License
 └── README.md                # This distribution manual
 ```
