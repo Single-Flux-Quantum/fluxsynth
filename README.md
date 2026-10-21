@@ -8,9 +8,7 @@
 `FluxSynth` is the front-end logic synthesis, technology mapping, and path-balancing compiler of the **`FluxEDA™`** suite. It transforms behavioral RTL (Verilog / SystemVerilog) into gate-level pipelined, fanout-balanced, and race-free superconducting netlists for Rapid Single Flux Quantum (RSFQ), Energy-Efficient RSFQ (ERSFQ), and Adiabatic Quantum Flux Parametron (AQFP) technologies.
 
 > [!NOTE]
-> This repository is the official **pre-compiled binary release distribution** of `FluxSynth`. It contains ready-to-run native executables, multi-foundry cell libraries, sample circuits, and comprehensive benchmark reports. For the master C++ development tree, building from source, and research artifacts, see [Single-Flux-Quantum/fluxsynth-lab](https://github.com/Single-Flux-Quantum/fluxsynth-lab).
->
-> 📋 **Comprehensive Roadmap & Benchmark Reports:** See [`docs/PLAN.md`](docs/PLAN.md) for the strategic algorithmic blueprint and prior art analysis. See [`docs/REPORT.md`](docs/REPORT.md) for 3-way empirical benchmark parity against PBMap and ColdFlux.
+> This repository is the official **pre-compiled binary release distribution** of `FluxSynth`. It contains ready-to-run native executables, multi-foundry cell libraries, sample circuits, and comprehensive benchmark reports. For the master C++ development tree, building from source, engineering roadmap (`docs/PLAN.md`), and research artifacts, see [Single-Flux-Quantum/fluxsynth-lab](https://github.com/Single-Flux-Quantum/fluxsynth-lab).
 
 ---
 
@@ -26,9 +24,8 @@ fluxsynth/
 │   ├── c17_mitll.cir        # Mapped SPICE netlist
 │   ├── adder1_mitll.cir     # 1-bit full adder SPICE netlist
 │   └── mitll_sfq5ee_cells.inc # MIT-LL SFQ5ee standard cell definitions
-├── docs/                    # Architectural figures, benchmarks, and roadmap
+├── docs/                    # Architectural figures and synthesis reports
 │   ├── REPORT.md            # Comprehensive empirical synthesis benchmark report
-│   ├── PLAN.md              # Engineering roadmap and prior art analysis
 │   └── figures/             # High-resolution benchmark comparison plots
 ├── run_samples.bat          # 1-Click sample synthesis for Windows
 ├── LICENSE                  # MIT License
