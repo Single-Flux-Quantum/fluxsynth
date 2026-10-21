@@ -103,17 +103,33 @@ fluxsynth-cli -i ../../projects/core/arithmetic/adder/configurable_brent_kung_ad
 
 ---
 
-## Building and Testing
+## Precompiled Binary Distribution & Quick Start
 
-`FluxSynth` uses modern C++20 and CMake:
+This official release repository distributes **precompiled standalone binaries only** (`bin/fluxsynth-cli.exe` and `test_fluxsynth.exe`). All C++ source code is retained in the academic lab repository [`Single-Flux-Quantum/fluxsynth-lab`](https://github.com/Single-Flux-Quantum/fluxsynth-lab).
 
+### 1. Run Automated Sample Demonstrations
+Execute the included batch script to run all 5 synthesis algorithms on the sample circuits:
 ```powershell
-# Configure with Ninja and Clang++ (or MSVC / GCC)
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-
-# Compile core library, CLI, and test suite
-cmake --build build
-
-# Run unit tests (100% passing)
-.\build\test_fluxsynth.exe
+.\run_samples.bat
 ```
+
+### 2. Run Direct CLI Synthesis
+```powershell
+# Synthesize an ISCAS'85 benchmark using PBMap (K-feasible cut path balancing)
+.\bin\fluxsynth-cli.exe -i circuits\c17.v -o c17_pbmap.cir --algo pbmap
+
+# Synthesize using asynchronous BDD pulse-switch logic (zero GLP clock DFFs)
+.\bin\fluxsynth-cli.exe -i circuits\c17.v -o c17_bdd.cir --algo bdd
+
+# Synthesize using Wave-Pipelined DSFQ (retention-window audited slack)
+.\bin\fluxsynth-cli.exe -i circuits\c17.v -o c17_dsfq.cir --algo dsfq
+
+# Synthesize for AQFP with Majority-Inverter Graph rewriting and 4-phase AC clocking
+.\bin\fluxsynth-cli.exe -i circuits\c17.v -o c17_mig.cir --algo mig
+```
+
+### 3. Run Built-In Self-Test Suite
+```powershell
+.\bin\test_fluxsynth.exe
+```
+
