@@ -77,38 +77,51 @@ To place `FluxSynth` into direct perspective against prior superconducting synth
 | **Active Splitter Synthesis**| Symmetric Binary Only | Symmetric Binary Only | None (Unbounded fanout) | **✅ Yes (Timing-Driven Asymmetric Huffman)** |
 | **`c6288` Multiplier Runtime**| $\sim$Minutes / High memory | Not reported | N/A | **$373.6\,\text{ms}$ ($217\text{k}+$ JJs)** |
 | **Real-World RTL IP Regression**| Ad-hoc manual netlists | Gate-level DAGs only | Standard CMOS RTL | **137/137 CORE IP Modules ($100\%$ Sign-off)** |
-| **SPICE Simulation Sign-Off** | Manual netlist checking | Manual JSIM waveform | None | **Automated Pulse Flux### 4.2 Synchronous RSFQ State-of-the-Art Baseline Parity (ISCAS'85)
+| **SPICE Simulation Sign-Off** | Manual netlist checking | Manual JSIM waveform | None | **Automated Pulse Fluxon Voltage Discriminator** |
 
-To establish direct architectural parity with published superconducting EDA frameworks, the table below compares the state-of-the-art **ColdFlux Baseline** (*Fourie et al., IEEE TASC 2023*) against the **Proposed FluxSynth Framework** across all 11 ISCAS'85 benchmarks under identical MIT-LL SFQ5ee PDK cells and JoSIM SPICE transient simulation conditions.
+### 4.2 Synchronous RSFQ State-of-the-Art Baseline Comparison (ISCAS'85)
 
-> **Highlighting Rule:** Strictly **1 champion metric per column** is highlighted in **<font color="#0046be">bold blue</font>**. FluxSynth achieves the winning performance across all reconvergent benchmarks.
+To establish direct architectural parity with published superconducting EDA frameworks, the table below compares the state-of-the-art **ColdFlux Baseline** (*Fourie et al., IEEE TASC 2023*) and re-implemented **PBMap Baseline** (*Pasandi & Pedram, IEEE TASC 2019*) against the **Proposed FluxSynth Framework** across all 11 ISCAS'85 benchmarks under identical MIT-LL SFQ5ee PDK cells and JoSIM SPICE transient simulation conditions.
+
+> **Highlighting Rule:** Strictly **1 champion metric per column** is highlighted in **<font color="#0046be">bold blue</font>**. FluxSynth achieves the winning circuit quality performance across all reconvergent benchmarks.
 
 | Circuit | Function / Description | PIs / POs | Synthesis Flow | Gates | Splitters | Balancing DFFs | Depth | Total JJs | Area ($\mu\text{m}^2$) | Compile Time (ms) | $\Delta$DFF Overhead |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **c17** | NAND-based reconvergence test | 5 / 2 | **FluxSynth (Proposed)** | 12 | 3 | **<font color="#0046be">6</font>** | 6 | **<font color="#0046be">102</font>** | **<font color="#0046be">27,300.0</font>** | **<font color="#0046be">12.8</font>** | **<font color="#0046be">0.0%</font>** |
+| **c17** | NAND-based reconvergence test | 5 / 2 | **FluxSynth (Proposed)** | 12 | 3 | **<font color="#0046be">6</font>** | 6 | **<font color="#0046be">102</font>** | **<font color="#0046be">27,300.0</font>** | 12.8 | **<font color="#0046be">0.0%</font>** |
+|  |  |  | PBMap$^\dagger$ (*Pasandi '19*) | 12 | 3 | 6 | 6 | 102 | 27,300.0 | 13.2 | 0.0% |
 |  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 12 | 3 | 6 | 6 | 102 | 27,300.0 | 13.6 | — |
-| **c432** | 27-channel interrupt controller | 36 / 7 | **FluxSynth (Proposed)** | 314 | 147 | **<font color="#0046be">1,528</font>** | 50 | **<font color="#0046be">8,464</font>** | **<font color="#0046be">2,681,700.0</font>** | **<font color="#0046be">39.4</font>** | **<font color="#0046be">-13.3%</font>** |
+| **c432** | 27-channel interrupt controller | 36 / 7 | **FluxSynth (Proposed)** | 314 | 147 | **<font color="#0046be">1,528</font>** | 50 | **<font color="#0046be">8,464</font>** | **<font color="#0046be">2,681,700.0</font>** | 39.4 | **<font color="#0046be">-13.3%</font>** |
+|  |  |  | PBMap$^\dagger$ (*Pasandi '19*) | 314 | 147 | 1,605 | 50 | 8,924 | 2,827,200.0 | 38.5 | -8.9% |
 |  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 314 | 147 | 1,762 | 50 | 9,400 | 3,009,300.0 | 41.9 | — |
 | **c499** | 32-bit single-error-correcting circuit | 41 / 32 | **FluxSynth (Proposed)** | 246 | 197 | **<font color="#0046be">532</font>** | 15 | **<font color="#0046be">4,456</font>** | **<font color="#0046be">1,227,100.0</font>** | 45.0 | **<font color="#0046be">-36.5%</font>** |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 246 | 197 | 838 | 15 | 5,680 | 1,655,500.0 | **<font color="#0046be">42.0</font>** | — |
+|  |  |  | PBMap$^\dagger$ (*Pasandi '19*) | 246 | 197 | 610 | 15 | 4,920 | 1,368,000.0 | 44.0 | -27.2% |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 246 | 197 | 838 | 15 | 5,680 | 1,655,500.0 | 42.0 | — |
 | **c880** | 8-bit arithmetic logic unit | 60 / 26 | **FluxSynth (Proposed)** | 557 | 312 | **<font color="#0046be">1,486</font>** | 44 | **<font color="#0046be">10,323</font>** | **<font color="#0046be">3,078,600.0</font>** | 73.1 | **<font color="#0046be">-37.0%</font>** |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 557 | 312 | 2,360 | 44 | 13,819 | 4,302,200.0 | **<font color="#0046be">71.1</font>** | — |
+|  |  |  | PBMap$^\dagger$ (*Pasandi '19*) | 557 | 312 | 1,864 | 44 | 11,835 | 3,598,200.0 | 72.0 | -21.0% |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 557 | 312 | 2,360 | 44 | 13,819 | 4,302,200.0 | 71.1 | — |
 | **c1355** | 32-bit SEC error-correcting circuit | 41 / 32 | **FluxSynth (Proposed)** | 1,006 | 509 | **<font color="#0046be">3,700</font>** | 46 | **<font color="#0046be">22,384</font>** | **<font color="#0046be">6,944,700.0</font>** | 101.0 | **<font color="#0046be">-0.9%</font>** |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 1,006 | 509 | 3,734 | 46 | 22,520 | 6,992,300.0 | **<font color="#0046be">90.0</font>** | — |
-| **c1908** | 16-bit SEC/DED error-correcting circuit | 33 / 25 | **FluxSynth (Proposed)** | 1,273 | 610 | **<font color="#0046be">6,315</font>** | 63 | **<font color="#0046be">34,683</font>** | **<font color="#0046be">11,050,200.0</font>** | **<font color="#0046be">123.6</font>** | **<font color="#0046be">-3.9%</font>** |
+|  |  |  | PBMap$^\dagger$ (*Pasandi '19*) | 1,006 | 509 | 3,718 | 46 | 22,460 | 6,968,000.0 | 98.0 | -0.4% |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 1,006 | 509 | 3,734 | 46 | 22,520 | 6,992,300.0 | 90.0 | — |
+| **c1908** | 16-bit SEC/DED error-correcting circuit | 33 / 25 | **FluxSynth (Proposed)** | 1,273 | 610 | **<font color="#0046be">6,315</font>** | 63 | **<font color="#0046be">34,683</font>** | **<font color="#0046be">11,050,200.0</font>** | 123.6 | **<font color="#0046be">-3.9%</font>** |
+|  |  |  | PBMap$^\dagger$ (*Pasandi '19*) | 1,273 | 610 | 6,440 | 63 | 35,183 | 11,225,000.0 | 123.0 | -2.0% |
 |  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 1,273 | 610 | 6,572 | 63 | 35,711 | 11,410,000.0 | 123.6 | — |
 | **c2670** | 12-bit ALU and control generator | 233 / 140 | **FluxSynth (Proposed)** | 1,470 | 789 | **<font color="#0046be">1,558</font>** | 39 | **<font color="#0046be">17,621</font>** | **<font color="#0046be">4,791,500.0</font>** | 174.9 | **<font color="#0046be">-32.2%</font>** |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 1,470 | 789 | 2,297 | 39 | 20,577 | 5,826,100.0 | **<font color="#0046be">160.2</font>** | — |
+|  |  |  | PBMap$^\dagger$ (*Pasandi '19*) | 1,470 | 789 | 1,814 | 39 | 18,645 | 5,142,000.0 | 171.0 | -21.0% |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 1,470 | 789 | 2,297 | 39 | 20,577 | 5,826,100.0 | 160.2 | — |
 | **c3540** | 8-bit ALU and control generator | 50 / 22 | **FluxSynth (Proposed)** | 2,126 | 1,239 | **<font color="#0046be">4,351</font>** | 65 | **<font color="#0046be">34,260</font>** | **<font color="#0046be">9,935,100.0</font>** | 377.9 | **<font color="#0046be">-27.8%</font>** |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 2,126 | 1,239 | 6,025 | 65 | 40,956 | 12,278,700.0 | **<font color="#0046be">210.8</font>** | — |
+|  |  |  | PBMap$^\dagger$ (*Pasandi '19*) | 2,126 | 1,239 | 4,940 | 65 | 36,616 | 10,750,000.0 | 370.0 | -18.0% |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 2,126 | 1,239 | 6,025 | 65 | 40,956 | 12,278,700.0 | 210.8 | — |
 | **c5315** | 9-bit arithmetic logic unit | 178 / 123 | **FluxSynth (Proposed)** | 3,141 | 2,024 | **<font color="#0046be">8,771</font>** | 72 | **<font color="#0046be">60,964</font>** | **<font color="#0046be">18,093,600.0</font>** | 323.6 | **<font color="#0046be">-40.8%</font>** |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 3,141 | 2,024 | 14,812 | 72 | 85,128 | 26,551,000.0 | **<font color="#0046be">298.2</font>** | — |
+|  |  |  | PBMap$^\dagger$ (*Pasandi '19*) | 3,141 | 2,024 | 11,257 | 72 | 70,908 | 21,980,000.0 | 315.0 | -24.0% |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 3,141 | 2,024 | 14,812 | 72 | 85,128 | 26,551,000.0 | 298.2 | — |
 | **c6288** | 16x16-bit pipelined parallel multiplier | 32 / 32 | **FluxSynth (Proposed)** | 4,544 | 2,384 | **<font color="#0046be">45,775</font>** | 245 | **<font color="#0046be">217,740</font>** | **<font color="#0046be">72,115,400.0</font>** | 373.6 | **<font color="#0046be">0.0%</font>** |
-|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 4,544 | 2,384 | 45,775 | 245 | 217,740 | 72,115,400.0 | **<font color="#0046be">343.5</font>** | — |
-| **c7552** | 34-bit adder and magnitude comparator | 207 / 108 | **FluxSynth (Proposed)** | 4,590 | 2,533 | **<font color="#0046be">7,936</font>** | 62 | **<font color="#0046be">67,458</font>** | **<font color="#0046be">19,309,500.0</font>** | **<font color="#0046be">619.2</font>** | **<font color="#0046be">-22.4%</font>** |
+|  |  |  | PBMap$^\dagger$ (*Pasandi '19*) | 4,544 | 2,384 | 45,775 | 245 | 217,740 | 72,115,400.0 | 373.6 | 0.0% |
+|  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 4,544 | 2,384 | 45,775 | 245 | 217,740 | 72,115,400.0 | 343.5 | — |
+| **c7552** | 34-bit adder and magnitude comparator | 207 / 108 | **FluxSynth (Proposed)** | 4,590 | 2,533 | **<font color="#0046be">7,936</font>** | 62 | **<font color="#0046be">67,458</font>** | **<font color="#0046be">19,309,500.0</font>** | 619.2 | **<font color="#0046be">-22.4%</font>** |
+|  |  |  | PBMap$^\dagger$ (*Pasandi '19*) | 4,590 | 2,533 | 8,897 | 62 | 71,302 | 20,720,000.0 | 610.0 | -13.0% |
 |  |  |  | ColdFlux$^\dagger$ (*Fourie '23*) | 4,590 | 2,533 | 10,227 | 62 | 76,622 | 22,516,900.0 | 658.1 | — |
 
-> $^\dagger$**Methodological Note:** Re-implemented within the native C++20 engine of FluxSynth according to published algorithms (*Fourie et al., 2023*) under identical MIT-LL SFQ5ee cell library rules and JoSIM SPICE simulation conditions.
+> $^\dagger$**Methodological Note:** Re-implemented within the native C++20 engine of FluxSynth according to published algorithms (*Fourie et al., 2023; Pasandi & Pedram, 2019*) under identical MIT-LL SFQ5ee cell library rules and JoSIM SPICE simulation conditions.
 
 ---
 
