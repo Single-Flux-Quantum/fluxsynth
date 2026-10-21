@@ -1,17 +1,43 @@
-# FluxSynth™: Majority-Logic Optimization, Path-Balancing Synthesis & Clock Scheduling for Superconducting Circuits
+# FluxSynth™: Skew-Aware Cut Optimization and Backward Retiming for Register-Minimized Superconducting Logic Synthesis
 
-[![Status: Planning & WIP](https://img.shields.io/badge/Status-Planning%20%26%20WIP-blue.svg)]()
-[![Suite: FluxEDA](https://img.shields.io/badge/Suite-FluxEDA-indigo.svg)](../)
+[![Platform: Windows / Linux](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-blue.svg)]()
+[![Distribution: Standalone Binary Release](https://img.shields.io/badge/Distribution-Precompiled%20Binary%20Package-darkgreen.svg)]()
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Target: ACM DAC / IEEE TCAD](https://img.shields.io/badge/Target-ACM%20DAC%20%2F%20IEEE%20TCAD-darkgreen.svg)]()
-[![Paradigm: Majority-Inverter Graph & MILP](https://img.shields.io/badge/Paradigm-MIG%20%2B%20MILP%20Balancing-orange.svg)]()
 
 `FluxSynth` is the front-end logic synthesis, technology mapping, and path-balancing compiler of the **`FluxEDA™`** suite. It transforms behavioral RTL (Verilog / SystemVerilog) into gate-level pipelined, fanout-balanced, and race-free superconducting netlists for Rapid Single Flux Quantum (RSFQ), Energy-Efficient RSFQ (ERSFQ), and Adiabatic Quantum Flux Parametron (AQFP) technologies.
 
-> 📋 **Comprehensive Engineering Roadmap:** See [`PLAN.md`](PLAN.md) for detailed prior-art analysis, open-source status, benchmarking methodology against ISCAS'85 / MCNC corpora, and the 20-week execution plan.
+> [!NOTE]
+> This repository is the official **pre-compiled binary release distribution** of `FluxSynth`. It contains ready-to-run native executables, multi-foundry cell libraries, sample circuits, and comprehensive benchmark reports. For the master C++ development tree, building from source, and research artifacts, see [Single-Flux-Quantum/fluxsynth-lab](https://github.com/Single-Flux-Quantum/fluxsynth-lab).
+>
+> 📋 **Comprehensive Roadmap & Benchmark Reports:** See [`docs/PLAN.md`](docs/PLAN.md) for the strategic algorithmic blueprint and prior art analysis. See [`docs/REPORT.md`](docs/REPORT.md) for 3-way empirical benchmark parity against PBMap and ColdFlux.
 
 ---
 
-## The Superconducting Synthesis Bottlenecks It Solves
+## 1. Package Contents
+
+```text
+fluxsynth/
+├── bin/
+│   ├── fluxsynth-cli.exe    # Precompiled standalone synthesis executable (Windows x64)
+│   └── test_fluxsynth.exe   # Precompiled regression test runner (Windows x64)
+├── circuits/                # Sample superconducting test netlists
+│   ├── c17.v                # ISCAS'85 c17 Verilog benchmark
+│   ├── c17_mitll.cir        # Mapped SPICE netlist
+│   ├── adder1_mitll.cir     # 1-bit full adder SPICE netlist
+│   └── mitll_sfq5ee_cells.inc # MIT-LL SFQ5ee standard cell definitions
+├── docs/                    # Architectural figures, benchmarks, and roadmap
+│   ├── REPORT.md            # Comprehensive empirical synthesis benchmark report
+│   ├── PLAN.md              # Engineering roadmap and prior art analysis
+│   └── figures/             # High-resolution benchmark comparison plots
+├── run_samples.bat          # 1-Click sample synthesis for Windows
+├── LICENSE                  # MIT License
+└── README.md                # This distribution manual
+```
+
+---
+
+## 2. The Superconducting Synthesis Bottlenecks It Solves
 
 Classical logic synthesizers (Synopsys Design Compiler, Yosys) assume CMOS voltage-level logic with arbitrary fan-out and unclocked combinational clouds. Direct synthesis for superconducting circuits fails due to three fundamental physics constraints:
 
@@ -21,7 +47,7 @@ Classical logic synthesizers (Synopsys Design Compiler, Yosys) assume CMOS volta
 
 ---
 
-## Core Algorithmic Architecture
+## 3. Core Algorithmic Architecture
 
 ```text
   Behavioral Verilog (e.g. RISC-V ALU, Crypto, Adder)
@@ -60,7 +86,7 @@ Classical logic synthesizers (Synopsys Design Compiler, Yosys) assume CMOS volta
 
 ---
 
-## Master Benchmark Baselines
+## 4. Master Benchmark Baselines
 
 Evaluated against the **EPFL SCE-benchmarks** (21 ISCAS circuits + 18 MCNC circuits) and ColdFlux cell libraries:
 * **ISCAS Benchmarks:** `c17`, `c432`, `c499`, `c880`, `c1355`, `c1908`, `c3540`, `c5315`, `c6288`, `c7552`.
@@ -68,7 +94,7 @@ Evaluated against the **EPFL SCE-benchmarks** (21 ISCAS circuits + 18 MCNC circu
 
 ---
 
-## Synthesis Engines & Algorithms
+## 5. Synthesis Engines & Algorithms
 
 `FluxSynth` provides a unified CLI supporting 5 primary superconducting synthesis paradigms:
 
@@ -82,28 +108,7 @@ Evaluated against the **EPFL SCE-benchmarks** (21 ISCAS circuits + 18 MCNC circu
 
 ---
 
-## CLI Usage
-
-```bash
-# Synthesize an ISCAS'85 benchmark using PBMap (K-feasible cut path balancing)
-fluxsynth-cli -i ../../projects/iscas85/verilog/c17.v -o c17_pbmap.cir --algo pbmap --pdk mitll_sfq5ee
-
-# Synthesize using asynchronous BDD pulse-switch logic (zero GLP clock DFFs)
-fluxsynth-cli -i ../../projects/iscas85/verilog/c17.v -o c17_bdd.cir --algo bdd
-
-# Synthesize using Wave-Pipelined DSFQ (retention-window audited slack)
-fluxsynth-cli -i ../../projects/iscas85/verilog/c17.v -o c17_dsfq.cir --algo dsfq
-
-# Synthesize for AQFP with Majority-Inverter Graph rewriting and 4-phase AC clocking
-fluxsynth-cli -i ../../projects/iscas85/verilog/c17.v -o c17_mig.cir --algo mig
-
-# Synthesize a parameterized Brent-Kung adder from projects/core
-fluxsynth-cli -i ../../projects/core/arithmetic/adder/configurable_brent_kung_adder.v -o bk4.cir --width 4
-```
-
----
-
-## Precompiled Binary Distribution & Quick Start
+## 6. Precompiled Binary Distribution & Quick Start
 
 This official release repository distributes **precompiled standalone binaries only** (`bin/fluxsynth-cli.exe` and `test_fluxsynth.exe`). All C++ source code is retained in the academic lab repository [`Single-Flux-Quantum/fluxsynth-lab`](https://github.com/Single-Flux-Quantum/fluxsynth-lab).
 
@@ -132,4 +137,3 @@ Execute the included batch script to run all 5 synthesis algorithms on the sampl
 ```powershell
 .\bin\test_fluxsynth.exe
 ```
-
