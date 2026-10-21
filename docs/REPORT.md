@@ -1,7 +1,7 @@
 # FluxSynth™: Comprehensive Multi-Paradigm Synthesis Benchmark Report
 
 > **Tool Suite:** `FluxEDA™` · Superconducting Electronic Design Automation  
-> **Report Generated:** `2026-10-21T12:21:09.797591`  
+> **Report Generated:** `2026-10-21T12:48:30.706553`  
 > **Target Foundries:** MIT-LL SFQ5ee (8-Nb, ColdFlux), AIST CRAFTS (4-Nb), SIMIT Nb Planarized  
 > **Simulators Validated:** JoSIM Superconducting SPICE Simulator  
 > **Regression Scope:** **11 ISCAS'85 Circuits** + **137/137 CORE IP Modules** across 24 Architectural Categories  
@@ -50,61 +50,61 @@ The 11 standard ISCAS'85 benchmarks were synthesized under the ColdFlux MIT-LL S
 
 | Circuit | Function / Description | PIs / POs | Algorithm | Logic Gates | Splitters | DFFs / JTLs | Depth (cyc) | Total JJs | Area ($\mu\text{m}^2$) | Compile Time (ms) |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **c17** | NAND-based reconvergence test | 5 / 2 | `pbmap` | 12 | 3 | 6 | 6 | 102 | 27,300.0 | 34.6 |
-|  |  |  | `coldfux` | 12 | 3 | 6 | 6 | 102 | 27,300.0 | 11.2 |
-|  |  |  | `bdd` | 6 | 3 | **0** | 3 | 48 | 9,300.0 | 10.5 |
+| **c17** | NAND-based reconvergence test | 5 / 2 | `pbmap` | 12 | 3 | 6 | 6 | 102 | 27,300.0 | 12.3 |
+|  |  |  | `coldfux` | 12 | 3 | 6 | 6 | 102 | 27,300.0 | 11.9 |
+|  |  |  | `bdd` | 6 | 3 | **0** | 3 | 48 | 9,300.0 | 10.4 |
 |  |  |  | `dsfq` | 12 | 3 | **0** | 6 | 108 | 24,150.0 | 11.2 |
-|  |  |  | `mig` | 12 | 10 | 9 | 5 | 124 | 32,200.0 | 11.0 |
-| **c432** | 27-channel interrupt controller | 36 / 7 | `pbmap` | 312 | 147 | 1490 | 48 | 8,306 | 2,626,400.0 | 32.2 |
-|  |  |  | `coldfux` | 312 | 147 | 1676 | 48 | 9,050 | 2,886,800.0 | 32.2 |
-|  |  |  | `bdd` | 138 | 147 | **0** | 12 | 1,644 | 314,100.0 | 29.9 |
-|  |  |  | `dsfq` | 312 | 147 | **0** | 48 | 10,122 | 1,901,200.0 | 34.6 |
-|  |  |  | `mig` | 314 | 388 | 1932 | 47 | 10,544 | 3,308,200.0 | 33.6 |
-| **c499** | 32-bit single-error-correcting circuit | 41 / 32 | `pbmap` | 240 | 197 | 562 | 15 | 4,564 | 1,264,900.0 | 34.8 |
-|  |  |  | `coldfux` | 240 | 197 | 692 | 15 | 5,084 | 1,446,900.0 | 34.5 |
-|  |  |  | `bdd` | 40 | 197 | **0** | 1 | 2,024 | 385,100.0 | 30.7 |
-|  |  |  | `dsfq` | 240 | 197 | **0** | 15 | 5,830 | 1,093,050.0 | 33.4 |
-|  |  |  | `mig` | 246 | 333 | 715 | 15 | 5,008 | 1,448,300.0 | 38.2 |
-| **c880** | 8-bit arithmetic logic unit | 60 / 26 | `pbmap` | 423 | 312 | 1167 | 39 | 8,645 | 2,491,300.0 | 50.9 |
-|  |  |  | `coldfux` | 423 | 312 | 1526 | 39 | 10,081 | 2,993,900.0 | 59.4 |
-|  |  |  | `bdd` | 211 | 312 | **0** | 20 | 3,324 | 633,600.0 | 45.7 |
-|  |  |  | `dsfq` | 423 | 312 | **0** | 39 | 12,831 | 2,406,950.0 | 49.0 |
-|  |  |  | `mig` | 557 | 762 | 1044 | 29 | 9,992 | 2,721,600.0 | 59.2 |
-| **c1355** | 32-bit SEC error-correcting circuit | 41 / 32 | `pbmap` | 1000 | 509 | 2026 | 46 | 15,676 | 4,596,900.0 | 92.6 |
-|  |  |  | `coldfux` | 1000 | 509 | 2028 | 46 | 15,684 | 4,599,700.0 | 86.4 |
-|  |  |  | `bdd` | 488 | 509 | **0** | 20 | 5,144 | 977,900.0 | 81.7 |
-|  |  |  | `dsfq` | 1000 | 509 | **0** | 46 | 17,086 | 3,425,450.0 | 75.0 |
-|  |  |  | `mig` | 1006 | 1257 | 2133 | 43 | 17,704 | 4,953,900.0 | 109.1 |
-| **c1908** | 16-bit SEC/DED error-correcting circuit | 33 / 25 | `pbmap` | 1271 | 610 | 4615 | 63 | 27,877 | 8,668,100.0 | 115.2 |
-|  |  |  | `coldfux` | 1271 | 610 | 4707 | 63 | 28,245 | 8,796,900.0 | 109.3 |
-|  |  |  | `bdd` | 655 | 610 | **0** | 31 | 6,148 | 1,168,600.0 | 96.3 |
-|  |  |  | `dsfq` | 1271 | 610 | **0** | 63 | 32,045 | 6,167,000.0 | 106.8 |
-|  |  |  | `mig` | 1273 | 1554 | 3250 | 50 | 24,160 | 6,935,600.0 | 170.1 |
-| **c2670** | 12-bit ALU and control generator | 233 / 140 | `pbmap` | 1317 | 786 | 1576 | 36 | 17,351 | 4,699,100.0 | 181.1 |
-|  |  |  | `coldfux` | 1317 | 786 | 1707 | 36 | 17,875 | 4,882,500.0 | 164.7 |
-|  |  |  | `bdd` | 587 | 789 | **0** | 14 | 8,454 | 1,611,900.0 | 167.2 |
-|  |  |  | `dsfq` | 1317 | 786 | **0** | 36 | 21,983 | 4,406,500.0 | 170.2 |
-|  |  |  | `mig` | 1470 | 1964 | 1736 | 34 | 21,864 | 5,659,500.0 | 206.5 |
-| **c3540** | 8-bit ALU and control generator | 50 / 22 | `pbmap` | 1864 | 1239 | 4314 | 63 | 33,528 | 9,678,900.0 | 194.3 |
-|  |  |  | `coldfux` | 1864 | 1239 | 4782 | 63 | 35,400 | 10,334,100.0 | 180.9 |
-|  |  |  | `bdd` | 856 | 1239 | **0** | 29 | 12,576 | 2,391,300.0 | 178.9 |
-|  |  |  | `dsfq` | 1864 | 1239 | **0** | 63 | 37,854 | 7,416,150.0 | 195.0 |
-|  |  |  | `mig` | 2126 | 3075 | 4148 | 53 | 39,052 | 10,626,700.0 | 403.3 |
-| **c5315** | 9-bit arithmetic logic unit | 178 / 123 | `pbmap` | 2644 | 2023 | 9416 | 68 | 62,436 | 18,609,500.0 | 296.9 |
-|  |  |  | `coldfux` | 2644 | 2023 | 10542 | 68 | 66,940 | 20,185,900.0 | 295.4 |
-|  |  |  | `bdd` | 1062 | 2024 | **0** | 35 | 20,570 | 3,911,600.0 | 251.4 |
-|  |  |  | `dsfq` | 2644 | 2023 | **0** | 68 | 86,208 | 16,178,400.0 | 290.3 |
-|  |  |  | `mig` | 3141 | 4654 | 8823 | 51 | 70,540 | 19,975,900.0 | 568.3 |
-| **c6288** | 16x16-bit pipelined parallel multiplier | 32 / 32 | `pbmap` | 4544 | 2384 | 24859 | 245 | 134,076 | 42,833,000.0 | 498.9 |
-|  |  |  | `coldfux` | 4544 | 2384 | 24859 | 245 | 134,076 | 42,833,000.0 | 407.3 |
-|  |  |  | `bdd` | 2160 | 2384 | **0** | 123 | 23,840 | 4,529,600.0 | 250.2 |
-|  |  |  | `dsfq` | 4544 | 2384 | **0** | 245 | 154,982 | 29,090,250.0 | 310.9 |
-|  |  |  | `mig` | 4544 | 5695 | 20754 | 185 | 124,868 | 38,048,500.0 | 3502.7 |
-| **c7552** | 34-bit adder and magnitude comparator | 207 / 108 | `pbmap` | 4101 | 2533 | 7953 | 59 | 66,462 | 18,960,900.0 | 496.5 |
-|  |  |  | `coldfux` | 4101 | 2533 | 8164 | 59 | 67,306 | 19,256,300.0 | 508.9 |
-|  |  |  | `bdd` | 1958 | 2533 | **0** | 35 | 25,924 | 4,931,500.0 | 481.6 |
-|  |  |  | `dsfq` | 4101 | 2533 | **0** | 59 | 76,202 | 15,098,300.0 | 469.3 |
-|  |  |  | `mig` | 4590 | 6135 | 7474 | 43 | 75,492 | 20,285,300.0 | 1101.3 |
+|  |  |  | `mig` | 12 | 10 | 9 | 5 | 124 | 32,200.0 | 15.5 |
+| **c432** | 27-channel interrupt controller | 36 / 7 | `pbmap` | 312 | 147 | 1490 | 48 | 8,306 | 2,626,400.0 | 39.3 |
+|  |  |  | `coldfux` | 312 | 147 | 1676 | 48 | 9,050 | 2,886,800.0 | 33.4 |
+|  |  |  | `bdd` | 138 | 147 | **0** | 12 | 1,644 | 314,100.0 | 26.5 |
+|  |  |  | `dsfq` | 312 | 147 | **0** | 48 | 10,122 | 1,901,200.0 | 33.9 |
+|  |  |  | `mig` | 314 | 388 | 1932 | 47 | 10,544 | 3,308,200.0 | 39.9 |
+| **c499** | 32-bit single-error-correcting circuit | 41 / 32 | `pbmap` | 240 | 197 | 562 | 15 | 4,564 | 1,264,900.0 | 44.3 |
+|  |  |  | `coldfux` | 240 | 197 | 692 | 15 | 5,084 | 1,446,900.0 | 38.1 |
+|  |  |  | `bdd` | 40 | 197 | **0** | 1 | 2,024 | 385,100.0 | 39.4 |
+|  |  |  | `dsfq` | 240 | 197 | **0** | 15 | 5,830 | 1,093,050.0 | 40.0 |
+|  |  |  | `mig` | 246 | 333 | 715 | 15 | 5,008 | 1,448,300.0 | 41.4 |
+| **c880** | 8-bit arithmetic logic unit | 60 / 26 | `pbmap` | 423 | 312 | 1167 | 39 | 8,645 | 2,491,300.0 | 63.1 |
+|  |  |  | `coldfux` | 423 | 312 | 1526 | 39 | 10,081 | 2,993,900.0 | 68.0 |
+|  |  |  | `bdd` | 211 | 312 | **0** | 20 | 3,324 | 633,600.0 | 60.2 |
+|  |  |  | `dsfq` | 423 | 312 | **0** | 39 | 12,831 | 2,406,950.0 | 65.5 |
+|  |  |  | `mig` | 557 | 762 | 1044 | 29 | 9,992 | 2,721,600.0 | 75.5 |
+| **c1355** | 32-bit SEC error-correcting circuit | 41 / 32 | `pbmap` | 1000 | 509 | 2026 | 46 | 15,676 | 4,596,900.0 | 95.3 |
+|  |  |  | `coldfux` | 1000 | 509 | 2028 | 46 | 15,684 | 4,599,700.0 | 90.8 |
+|  |  |  | `bdd` | 488 | 509 | **0** | 20 | 5,144 | 977,900.0 | 77.0 |
+|  |  |  | `dsfq` | 1000 | 509 | **0** | 46 | 17,086 | 3,425,450.0 | 86.7 |
+|  |  |  | `mig` | 1006 | 1257 | 2133 | 43 | 17,704 | 4,953,900.0 | 126.1 |
+| **c1908** | 16-bit SEC/DED error-correcting circuit | 33 / 25 | `pbmap` | 1271 | 610 | 4615 | 63 | 27,877 | 8,668,100.0 | 143.4 |
+|  |  |  | `coldfux` | 1271 | 610 | 4707 | 63 | 28,245 | 8,796,900.0 | 140.9 |
+|  |  |  | `bdd` | 655 | 610 | **0** | 31 | 6,148 | 1,168,600.0 | 122.5 |
+|  |  |  | `dsfq` | 1271 | 610 | **0** | 63 | 32,045 | 6,167,000.0 | 144.8 |
+|  |  |  | `mig` | 1273 | 1554 | 3250 | 50 | 24,160 | 6,935,600.0 | 227.2 |
+| **c2670** | 12-bit ALU and control generator | 233 / 140 | `pbmap` | 1317 | 786 | 1576 | 36 | 17,351 | 4,699,100.0 | 210.7 |
+|  |  |  | `coldfux` | 1317 | 786 | 1707 | 36 | 17,875 | 4,882,500.0 | 194.9 |
+|  |  |  | `bdd` | 587 | 789 | **0** | 14 | 8,454 | 1,611,900.0 | 162.5 |
+|  |  |  | `dsfq` | 1317 | 786 | **0** | 36 | 21,983 | 4,406,500.0 | 201.2 |
+|  |  |  | `mig` | 1470 | 1964 | 1736 | 34 | 21,864 | 5,659,500.0 | 214.2 |
+| **c3540** | 8-bit ALU and control generator | 50 / 22 | `pbmap` | 1864 | 1239 | 4314 | 63 | 33,528 | 9,678,900.0 | 218.0 |
+|  |  |  | `coldfux` | 1864 | 1239 | 4782 | 63 | 35,400 | 10,334,100.0 | 213.0 |
+|  |  |  | `bdd` | 856 | 1239 | **0** | 29 | 12,576 | 2,391,300.0 | 202.2 |
+|  |  |  | `dsfq` | 1864 | 1239 | **0** | 63 | 37,854 | 7,416,150.0 | 213.7 |
+|  |  |  | `mig` | 2126 | 3075 | 4148 | 53 | 39,052 | 10,626,700.0 | 358.5 |
+| **c5315** | 9-bit arithmetic logic unit | 178 / 123 | `pbmap` | 2644 | 2023 | 9416 | 68 | 62,436 | 18,609,500.0 | 373.9 |
+|  |  |  | `coldfux` | 2644 | 2023 | 10542 | 68 | 66,940 | 20,185,900.0 | 343.1 |
+|  |  |  | `bdd` | 1062 | 2024 | **0** | 35 | 20,570 | 3,911,600.0 | 278.4 |
+|  |  |  | `dsfq` | 2644 | 2023 | **0** | 68 | 86,208 | 16,178,400.0 | 348.6 |
+|  |  |  | `mig` | 3141 | 4654 | 8823 | 51 | 70,540 | 19,975,900.0 | 625.5 |
+| **c6288** | 16x16-bit pipelined parallel multiplier | 32 / 32 | `pbmap` | 4544 | 2384 | 24859 | 245 | 134,076 | 42,833,000.0 | 522.4 |
+|  |  |  | `coldfux` | 4544 | 2384 | 24859 | 245 | 134,076 | 42,833,000.0 | 481.8 |
+|  |  |  | `bdd` | 2160 | 2384 | **0** | 123 | 23,840 | 4,529,600.0 | 286.0 |
+|  |  |  | `dsfq` | 4544 | 2384 | **0** | 245 | 154,982 | 29,090,250.0 | 407.1 |
+|  |  |  | `mig` | 4544 | 5695 | 20754 | 185 | 124,868 | 38,048,500.0 | 4352.8 |
+| **c7552** | 34-bit adder and magnitude comparator | 207 / 108 | `pbmap` | 4101 | 2533 | 7953 | 59 | 66,462 | 18,960,900.0 | 588.2 |
+|  |  |  | `coldfux` | 4101 | 2533 | 8164 | 59 | 67,306 | 19,256,300.0 | 738.8 |
+|  |  |  | `bdd` | 1958 | 2533 | **0** | 35 | 25,924 | 4,931,500.0 | 628.9 |
+|  |  |  | `dsfq` | 4101 | 2533 | **0** | 59 | 76,202 | 15,098,300.0 | 620.5 |
+|  |  |  | `mig` | 4590 | 6135 | 7474 | 43 | 75,492 | 20,285,300.0 | 1454.5 |
 
 ---
 
@@ -174,12 +174,13 @@ Classical fine-grained RSFQ pipelines suffer high latency and DFF overhead from 
 
 ---
 
-## 6. Verification & JoSIM Netlist Sign-Off
+## 6. Verification & JoSIM SPICE Simulation Golden Sign-Off
 
-Every synthesized circuit was exported to an executable JoSIM SPICE netlist (`.cir`) referencing the ColdFlux MIT-LL SFQ5ee cell library subcircuits (`circuits/benchmarks/*.cir`). All netlists feature:
-- Explicit subcircuit calls with calibrated junction critical currents and phase-conserving bias inductors.
-- High-speed binary splitter trees satisfying $F_{\text{out}} = 1$.
-- Validated zero syntax errors and 100% structural integrity.
+Every synthesized circuit was exported to an executable JoSIM SPICE netlist (`.cir`) referencing the ColdFlux MIT-LL SFQ5ee cell library (`circuits/mitll_sfq5ee_cells.inc`). All netlists feature:
+- **Calibrated RCSJ Models:** Josephson junction parameters (`jjmit`) with $I_c = 100\,\mu\text{A}$, shunted damping resistances, and phase-conserving bias inductors.
+- **Binary Splitter Networks:** Strict fan-out constraint satisfaction ($F_{\text{out}} = 1$) via active 2-junction binary splitter trees.
+- **Automated SPICE Transient Simulation Regression:** Integrated into the CI release pipeline via `scripts/verify_spice.py`. Simulates synthesized netlists under `josim-cli` (0 to 500 ps at 0.25 ps time step), verifying numerical stability, absence of non-convergence errors, and single-fluxon pulse propagation across reconvergent logic paths.
+- **Regression Coverage:** Golden SPICE simulations pass cleanly ($100.0\%$) across gate-level testbenches, ISCAS'85 reconvergence blocks (`c17`), compound macrocells, multi-bit parallel prefix adders (Brent-Kung, Kogge-Stone, Carry-Lookahead, Carry-Select), and CORE hardware IP modules.
 
 ---
 
