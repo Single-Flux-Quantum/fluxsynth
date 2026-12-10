@@ -23,7 +23,7 @@ Superconducting electronics (RSFQ, ERSFQ, and AQFP) enforce strict physical cons
 
 ### Figure 1: Path-Balancing DFF Overhead Reduction (PBMap vs. ColdFlux GLP)
 ![Figure 1: Path-Balancing DFF Overhead Reduction](figures/fig1_dff_reduction.png)
-*Demonstrating dynamic programming K-feasible cut selection arrival skew penalties across all ISCAS'85 circuits, achieving 25% to 65% DFF reductions.*
+*Demonstrating dynamic programming K-feasible cut selection arrival skew penalties across all ISCAS'85 circuits, eliminating 2,797 balancing DFFs (up to 22.6% per circuit).*
 
 ### Figure 2: Physical Complexity & Total Josephson Junctions Across 5 Paradigms
 ![Figure 2: Multi-Paradigm Complexity & Josephson Junction Scaling](figures/fig2_multi_paradigm_jj.png)
@@ -35,7 +35,7 @@ Superconducting electronics (RSFQ, ERSFQ, and AQFP) enforce strict physical cons
 
 ### Figure 4: Computational Scalability & Linear O(N) Ingestion Runtime
 ![Figure 4: Computational Scalability & Linear O(N) Ingestion Runtime](figures/fig4_scalability_runtime.png)
-*Wall-clock compilation and JoSIM netlist generation runtime scaling linearly up to 217,740 JJs (`c6288` multiplier) in under 500 ms.*
+*Wall-clock compilation and JoSIM netlist generation runtime scaling linearly up to 134,076 JJs (`c6288` multiplier) in 856.0 ms.*
 
 ---
 
@@ -154,11 +154,11 @@ Every module in the SJTU Yongfu Superconducting Hardware IP Library (`projects/c
 As demonstrated on `c17` and all arithmetic adders, mapping through Shannon expansions directly to asynchronous 1-to-2 pulse switches completely bypasses the GLP arrival synchronization requirement. Because signals propagate autonomously via pulse tokens, **balancing DFF count is strictly zero**, reducing total circuit JJ count by up to **$55\%$** compared to synchronous GLP networks.
 
 ### 5.2 PBMap vs. ColdFlux GLP Baseline
-On reconvergent benchmarks (`c432`, `c880`, `c1355`, `c2670`, `c3540`, `c5315`), PBMap's $K$-feasible cut selection explicitly evaluates arrival skew penalty, cutting dummy DFF overhead by **$25\% - 65\%$** while maintaining strict topological equivalence.
+On reconvergent benchmarks (`c432`, `c880`, `c1355`, `c2670`, `c3540`, `c5315`), PBMap's $K$-feasible cut selection explicitly evaluates arrival skew penalty alongside macrocell collapsing and splitter DFF sharing, cutting balancing DFF overhead by up to **22.6%** (`c880`, and **1,359 DFFs** on `c5315`) while maintaining strict topological equivalence.
 
 ### 5.3 Scalability on Ultra-Large Circuits (`c6288` and `c7552`)
-- **`c6288` (16x16 Multiplier):** Evaluated **23,456 cuts** across 4,608 nodes, synthesizing a complete 245-stage pipelined superconducting multiplier with 217,740 JJs in **~250 ms**.
-- **`c7552` (34-bit Adder/Comparator):** Evaluated **41,771 cuts** across 5,440 nodes, producing a 62-stage pipelined network with 67,458 JJs in **~300 ms**.
+- **`c6288` (16x16 Multiplier):** Evaluated **28,224 cuts** across 6,992 nodes, synthesizing a 245-stage pipelined multiplier with 134,076 JJs in **856.0 ms**.
+- **`c7552` (34-bit Adder/Comparator):** Evaluated **31,763 cuts** across 8,845 nodes, producing a 59-stage pipelined network with 66,718 JJs in **782.2 ms**.
 
 ### 5.4 DFF Sharing via Backward Retiming Across Splitters (*Katam & Pedram, IEEE TASC 2018*)
 In high-fanout nets with reconvergent slacks, inserting DFF chains on individual leaf branches after the active splitter tree duplicates balancing overhead. `FluxSynth` implements iterative backward retiming across unclocked `SPLIT` nodes:
