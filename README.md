@@ -1,140 +1,126 @@
-# FluxSynth™: Skew-Aware Cut Optimization and Backward Retiming for Register-Minimized Superconducting Logic Synthesis
+# FluxSynth Binary & Benchmark Distribution (`v0.4.0`)
 
 [![Platform: Windows / Linux](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-blue.svg)]()
-[![Distribution: Standalone Binary Release](https://img.shields.io/badge/Distribution-Precompiled%20Binary%20Package-darkgreen.svg)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Target: ACM DAC / IEEE TCAD](https://img.shields.io/badge/Target-ACM%20DAC%20%2F%20IEEE%20TCAD-darkgreen.svg)]()
+[![Distribution: Standalone Binary Release](https://img.shields.io/badge/Distribution-Precompiled%20Binary%20Only-darkgreen.svg)]()
+[![Target: IEEE TASC](https://img.shields.io/badge/Target-IEEE%20TASC-darkgreen.svg)]()
 
-`FluxSynth` is the front-end logic synthesis, technology mapping, and path-balancing compiler of the **`FluxEDA™`** suite. It transforms behavioral RTL (Verilog / SystemVerilog) into gate-level pipelined, fanout-balanced, and race-free superconducting netlists for Rapid Single Flux Quantum (RSFQ), Energy-Efficient RSFQ (ERSFQ), and Adiabatic Quantum Flux Parametron (AQFP) technologies.
+`FluxSynth` is a multi-paradigm C++20 logic synthesis, technology mapping, and path-balancing compiler for superconducting digital electronics (**RSFQ**, **ERSFQ**, **DSFQ**, **BDD**, and **AQFP**). It transforms behavioral and structural Verilog RTL into fan-out-legalized ($F_{\text{out}} = 1$), gate-level pipelined or asynchronous superconducting netlists for **JoSIM** SPICE simulation.
 
 > [!NOTE]
-> This repository is the official **pre-compiled binary release distribution** of `FluxSynth`. It contains ready-to-run native executables, multi-foundry cell libraries, sample circuits, and comprehensive benchmark reports. For the master C++ development tree, building from source, engineering roadmap (`docs/PLAN.md`), and research artifacts, see [Single-Flux-Quantum/fluxsynth-lab](https://github.com/Single-Flux-Quantum/fluxsynth-lab).
+> **Binary-Only Public Distribution:** This repository distributes **precompiled standalone binaries, cell libraries, sample circuits, and benchmark reports only**. The C++20 source code remains private in the internal lab repository (`Single-Flux-Quantum/fluxsynth-lab`).
 
 ---
 
-## 1. Package Contents
+## 1. Repository Structure
 
 ```text
 fluxsynth/
 ├── bin/
-│   ├── fluxsynth-cli.exe    # Precompiled standalone synthesis executable (Windows x64)
-│   ├── test_fluxsynth.exe   # Precompiled regression test runner (Windows x64)
-│   ├── fluxsynth-cli        # Precompiled standalone synthesis executable (Linux / Unix x86_64)
-│   └── test_fluxsynth       # Precompiled regression test runner (Linux / Unix x86_64)
-├── circuits/                # Sample superconducting test netlists
-│   ├── c17.v                # ISCAS'85 c17 Verilog benchmark
-│   ├── c17_mitll.cir        # Mapped SPICE netlist
-│   ├── adder1_mitll.cir     # 1-bit full adder SPICE netlist
-│   ├── c432_mitll.cir       # Pipelined ISCAS c432 benchmark SPICE netlist
-│   └── mitll_sfq5ee_cells.inc # MIT-LL SFQ5ee standard cell definitions
-├── docs/                    # Architectural figures and synthesis reports
-│   ├── REPORT.md            # Comprehensive empirical synthesis benchmark report
-│   └── figures/             # High-resolution benchmark comparison plots
-├── run_samples.bat          # 1-Click sample synthesis for Windows
-├── run_samples.sh           # 1-Click sample synthesis for Linux / macOS
-├── LICENSE                  # MIT License
-└── README.md                # This distribution manual
+│   ├── fluxsynth-cli.exe           # Precompiled standalone synthesis CLI (Windows x64)
+│   ├── test_fluxsynth.exe          # Precompiled 13-test verification binary (Windows x64)
+│   ├── fluxsynth-cli               # Precompiled standalone synthesis CLI (Linux x86_64)
+│   └── test_fluxsynth              # Precompiled 13-test verification binary (Linux x86_64)
+├── circuits/                       # Sample Verilog & synthesized MIT-LL SFQ5ee SPICE decks
+│   ├── c17.v                       # ISCAS'85 c17 Verilog benchmark
+│   ├── c17_mitll.cir               # Synthesized c17 SPICE netlist
+│   ├── adder1_mitll.cir            # 1-bit full adder SPICE netlist
+│   ├── c432_mitll.cir              # Synthesized ISCAS'85 c432 SPICE netlist
+│   ├── mitll_sfq5ee_cells.inc      # MIT-LL SFQ5ee standard cell SPICE definitions
+│   └── README.md                   # Sample circuit descriptions
+├── docs/
+│   ├── REPORT.md                   # Complete ISCAS'85 (11) & CORE (137) benchmark report
+│   └── figures/                    # Benchmark comparison plots (PNG & SVG)
+├── mitll_sfq5ee_cells.inc          # Top-level copy of MIT-LL SFQ5ee cell definitions
+├── run_samples.bat                 # 1-click sample synthesis & test script (Windows)
+├── run_samples.sh                  # 1-click sample synthesis & test script (Linux)
+├── LICENSE                         # License notice
+└── README.md                       # This distribution manual
 ```
 
 ---
 
-## 2. The Superconducting Synthesis Bottlenecks It Solves
+## 2. Quick Start: Running Verification & Sample Synthesis
 
-Classical logic synthesizers (Synopsys Design Compiler, Yosys) assume CMOS voltage-level logic with arbitrary fan-out and unclocked combinational clouds. Direct synthesis for superconducting circuits fails due to three fundamental physics constraints:
-
-1. **The Fan-Out = 1 Limit:** Superconducting pulses cannot branch on passive wire splits. Every fan-out branch requires an active **Splitter cell** ($2\text{--}4\text{ JJs}$), introducing gate delays and picosecond jitter accumulation.
-2. **Gate-Level Pipelining (GLP) & DFF Explosion:** Because every logic gate stores quantum state, all reconvergent paths must arrive at the exact same clock cycle. Naive buffer insertion causes a **$300\%\text{--}500\%$ area overhead** in path-balancing DFFs.
-3. **Majority-Logic Native Mapping:** While CMOS is natively NAND/NOR-based, SFQ and AQFP cells natively compute **Majority functions** ($\text{MAJ3}(A, B, C) = AB + BC + AC$). Synthesizing majority gates with traditional AIGs results in massive gate inflation.
-
----
-
-## 3. Core Algorithmic Architecture
-
-```text
-  Behavioral Verilog (e.g. RISC-V ALU, Crypto, Adder)
-                         │
-                         ▼
-  ┌─────────────────────────────────────────────────────────┐
-  │ 1. Majority-Inverter Graph (MIG) Rewriting Engine       │
-  │    • Axiomatic Boolean rewriting (associativity, medians│
-  │    • Eliminates inversion cost via polarity absorption  │
-  └──────────────────────────────┬──────────────────────────┘
-                                 │
-                                 ▼
-  ┌─────────────────────────────────────────────────────────┐
-  │ 2. PBMap Technology Mapping & Cut Matching              │
-  │    • Joint logic decomposition & DFF insertion          │
-  │    • Cut enumeration with fanout-aware cost metric      │
-  └──────────────────────────────┬──────────────────────────┘
-                                 │
-                                 ▼
-  ┌─────────────────────────────────────────────────────────┐
-  │ 3. Mixed-Integer Linear Programming (MILP) Balancer     │
-  │    • Minimal DFF buffer placement on reconvergent paths │
-  │    • Leiserson-Saxe retiming & Clock-Follow-Data (CFD)  │
-  └──────────────────────────────┬──────────────────────────┘
-                                 │
-                                 ▼
-  ┌─────────────────────────────────────────────────────────┐
-  │ 4. AQFP 4-Phase AC Clock Scheduler                      │
-  │    • 90-degree phase assignments (Phase 0, 1, 2, 3)     │
-  │    • Automated reverse-polarity NOT gate absorption     │
-  └──────────────────────────────┬──────────────────────────┘
-                                 │
-                                 ▼
-  Gate-Level Pipelined Structural Netlist (Ready for FluxSTA & FluxRoute)
+### Run the 13-Test Verification Suite
+Windows:
+```powershell
+.\bin\test_fluxsynth.exe
 ```
+Linux:
+```bash
+./bin/test_fluxsynth
+```
+Verifies all 13 built-in checks: multi-PDK libraries, `CircuitGraph`/CSR export, $F_{\text{out}}=1$ splitter trees, GLP path balancing, behavioral Verilog parsing, PBMap $K$-feasible cut enumeration, DSFQ retention-window slack balancing, BDD asynchronous pulse-switch mapping, MIG/AQFP 4-phase AC scheduling, 4-bit Brent-Kung adder synthesis (`283` JJs), DFF sharing across splitters, compound macrocell matching (`AO21`, `AOI21`, `XNOR2`), and timing-driven asymmetric Huffman splitter trees.
 
----
-
-## 4. Master Benchmark Baselines
-
-Evaluated against the **EPFL SCE-benchmarks** (21 ISCAS circuits + 18 MCNC circuits) and ColdFlux cell libraries:
-* **ISCAS Benchmarks:** `c17`, `c432`, `c499`, `c880`, `c1355`, `c1908`, `c3540`, `c5315`, `c6288`, `c7552`.
-* **Arithmetic Benchmarks:** `adder1`, `adder8`, `alu32`, `hyp`, `sqrt`, `multiplier`.
-
----
-
-## 5. Synthesis Engines & Algorithms
-
-`FluxSynth` provides a unified CLI supporting 5 primary superconducting synthesis paradigms:
-
-| Option | Algorithm | Key Publication | Strategy |
-| :--- | :--- | :--- | :--- |
-| `--algo pbmap` | **PBMap Engine** | *IEEE TASC* 2019 | $K$-feasible cut enumeration with dynamic programming path-balancing cost metric |
-| `--algo coldfux` | **ColdFlux / SFQmap** | *IEEE TASC* 2023 | Gate-Level Pipelining (GLP) topological equalization with DFF chains |
-| `--algo bdd` | **BDD-to-SFQ Mapper** | *IEEE TASC* 2001 | ROBDD Shannon decomposition to asynchronous 1-to-2 pulse switch cells (**0 DFFs**) |
-| `--algo dsfq` | **Wave-Pipelined DSFQ** | *IEEE TASC* 2022 | Clockless Dynamic SFQ slack auditing against gate retention window $\tau_{\text{retention}}$ |
-| `--algo mig` | **MIG / AQFP Flow** | *IWLS / DAC* 2022 | $\text{MAJ3}(A, B, C)$ majority rewriting, polarity absorption & 4-phase AC excitation scheduling |
-
----
-
-## 6. Precompiled Binary Distribution & Quick Start
-
-This official release repository distributes **precompiled standalone binaries only** (`bin/fluxsynth-cli.exe` and `test_fluxsynth.exe`). All C++ source code is retained in the academic lab repository [`Single-Flux-Quantum/fluxsynth-lab`](https://github.com/Single-Flux-Quantum/fluxsynth-lab).
-
-### 1. Run Automated Sample Demonstrations
-Execute the included batch script to run all 5 synthesis algorithms on the sample circuits:
+### Run Automated Sample Demonstrations (`c17`)
+Windows:
 ```powershell
 .\run_samples.bat
 ```
+Linux:
+```bash
+./run_samples.sh
+```
+Synthesizes `circuits/c17.v` across `pbmap`, `bdd`, `dsfq`, and `mig`, exporting executable JoSIM netlists (`c17_pbmap.cir`, `c17_bdd.cir`, `c17_dsfq.cir`, `c17_mig.cir`) and running the 13-test suite. Expected `c17` outputs under `mitll_sfq5ee`:
 
-### 2. Run Direct CLI Synthesis
+| Algorithm | Logic Gates | Splitters | Balancing DFFs | Depth (cyc) | Total JJs | Area ($\mu\text{m}^2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `pbmap` | 12 | 3 | 6 | 6 | 240 | 27,300.0 |
+| `bdd` | 12 | 3 | 0 | 6 | 48 | 9,300.0 |
+| `dsfq` | 12 | 3 | 0 | 6 | 210 | 24,150.0 |
+| `mig` | 12 | 10 | 10 | 5 | 188 | 33,600.0 |
+
+---
+
+## 3. Standalone CLI Usage & Options
+
+```text
+Usage: fluxsynth-cli -i <input.v> -o <output_file> [options]
+
+Options:
+  -i, --input <file>     Input Verilog file (.v)
+  -o, --output <file>    Output file (.cir or .v)
+  --algo <name>          Synthesis Algorithm:
+                           pbmap     - USC PBMap Cut-Balancing Technology Mapping
+                           coldfux   - ColdFlux / SFQmap GLP Synchronous Flow (default)
+                           bdd       - Yokohama Asynchronous ROBDD Switch Flow
+                           dsfq      - Wave-Pipelined Dynamic SFQ Slack Flow
+                           mig       - EPFL Majority-Inverter & 4-Phase AC AQFP
+                           cmos      - Standard Unpipelined Semiconductor CMOS Baseline
+  --pdk <name>           Target PDK: mitll_sfq5ee (default), aist_crafts, simit_nb
+  --retention <ps>       DSFQ gate input retention time (default: 15.0 ps)
+  -w, --width <val>      Set parameter DATA_WIDTH (default: 8)
+  --stats                Print detailed circuit and pipeline statistics
+  -h, --help             Display this help message
+```
+
+### Example Commands
 ```powershell
-# Synthesize an ISCAS'85 benchmark using PBMap (K-feasible cut path balancing)
-.\bin\fluxsynth-cli.exe -i circuits\c17.v -o c17_pbmap.cir --algo pbmap
+# Synthesize ISCAS'85 c17 with PBMap (K-feasible cut path balancing)
+.\bin\fluxsynth-cli.exe -i circuits\c17.v -o c17_pbmap.cir --algo pbmap --pdk mitll_sfq5ee
 
-# Synthesize using asynchronous BDD pulse-switch logic (zero GLP clock DFFs)
+# Synthesize with asynchronous BDD pulse-switch logic (0 GLP clock DFFs)
 .\bin\fluxsynth-cli.exe -i circuits\c17.v -o c17_bdd.cir --algo bdd
 
-# Synthesize using Wave-Pipelined DSFQ (retention-window audited slack)
-.\bin\fluxsynth-cli.exe -i circuits\c17.v -o c17_dsfq.cir --algo dsfq
+# Synthesize with Wave-Pipelined DSFQ (retention-window audited slack, 15 ps)
+.\bin\fluxsynth-cli.exe -i circuits\c17.v -o c17_dsfq.cir --algo dsfq --retention 15.0
 
 # Synthesize for AQFP with Majority-Inverter Graph rewriting and 4-phase AC clocking
 .\bin\fluxsynth-cli.exe -i circuits\c17.v -o c17_mig.cir --algo mig
 ```
 
-### 3. Run Built-In Self-Test Suite
-```powershell
-.\bin\test_fluxsynth.exe
-```
+---
+
+## 4. Synthesis Paradigms & Benchmark Scope
+
+`FluxSynth` supports five superconducting synthesis paradigms within one unified C++20 binary:
+
+| CLI Flag | Paradigm | Strategy |
+| :--- | :--- | :--- |
+| `--algo pbmap` | **PBMap** | $K$-feasible cut enumeration with dynamic-programming arrival-skew penalty, iterative backward retiming, DFF sharing across splitters, and asymmetric Huffman splitter trees |
+| `--algo coldfux` | **ColdFlux / SFQmap GLP** | ASAP topological levelization with linear path-balancing DFF chains |
+| `--algo bdd` | **BDD-to-SFQ** | ROBDD Shannon decomposition to asynchronous 1-to-2 pulse-switch cells (**0 clock DFFs**) |
+| `--algo dsfq` | **Wave-Pipelined DSFQ** | Clockless Dynamic SFQ slack auditing against gate retention window $\tau_{\text{retention}}$ |
+| `--algo mig` | **MIG / AQFP** | $\text{MAJ3}(A, B, C)$ rewriting, polarity absorption, and 4-phase AC excitation scheduling |
+
+Full empirical results across all **11 ISCAS'85 combinational benchmarks** (`c17` through `c7552`) and **137/137 CORE synthesizable Verilog RTL IP modules** (plus `mitll_sfq5ee`, `aist_crafts`, and `simit_nb` PDK evaluations) are documented in [docs/REPORT.md](docs/REPORT.md) and plotted in [docs/figures/](docs/figures/).
