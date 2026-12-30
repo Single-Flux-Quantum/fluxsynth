@@ -1,0 +1,270 @@
+{
+  "creator": "Yosys 0.63+129 (git sha1 c8f715fed, g++ 11.5.0 -fPIC -O3)",
+  "modules": {
+    "top": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/home/yongfu/proj/sfq-lab/projects/SCE-benchmarks/ISCAS/strashed/c17.v:1.1-13.10"
+      },
+      "ports": {
+        "N1": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "N2": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "N3": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "N6": {
+          "direction": "input",
+          "bits": [ 5 ]
+        },
+        "N7": {
+          "direction": "input",
+          "bits": [ 6 ]
+        },
+        "N22": {
+          "direction": "output",
+          "bits": [ 7 ]
+        },
+        "N23": {
+          "direction": "output",
+          "bits": [ 8 ]
+        }
+      },
+      "cells": {
+        "$abc$203$auto$blifparse.cc:397:parse_blif$204": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "Y": [ 9 ]
+          }
+        },
+        "$abc$203$auto$blifparse.cc:397:parse_blif$205": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "Y": [ 10 ]
+          }
+        },
+        "$abc$203$auto$blifparse.cc:397:parse_blif$206": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 9 ],
+            "B": [ 10 ],
+            "Y": [ 11 ]
+          }
+        },
+        "$abc$203$auto$blifparse.cc:397:parse_blif$207": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 11 ],
+            "Y": [ 12 ]
+          }
+        },
+        "$abc$203$auto$blifparse.cc:397:parse_blif$208": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 2 ],
+            "Y": [ 13 ]
+          }
+        },
+        "$abc$203$auto$blifparse.cc:397:parse_blif$209": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 12 ],
+            "B": [ 13 ],
+            "Y": [ 7 ]
+          }
+        },
+        "$abc$203$auto$blifparse.cc:397:parse_blif$210": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 6 ],
+            "Y": [ 14 ]
+          }
+        },
+        "$abc$203$auto$blifparse.cc:397:parse_blif$211": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11 ],
+            "B": [ 14 ],
+            "Y": [ 8 ]
+          }
+        }
+      },
+      "netnames": {
+        "$abc$203$new_n10": {
+          "hide_name": 1,
+          "bits": [ 11 ],
+          "attributes": {
+          }
+        },
+        "$abc$203$new_n11": {
+          "hide_name": 1,
+          "bits": [ 12 ],
+          "attributes": {
+          }
+        },
+        "$abc$203$new_n12": {
+          "hide_name": 1,
+          "bits": [ 13 ],
+          "attributes": {
+          }
+        },
+        "$abc$203$new_n14": {
+          "hide_name": 1,
+          "bits": [ 14 ],
+          "attributes": {
+          }
+        },
+        "$abc$203$new_n8": {
+          "hide_name": 1,
+          "bits": [ 9 ],
+          "attributes": {
+          }
+        },
+        "$abc$203$new_n9": {
+          "hide_name": 1,
+          "bits": [ 10 ],
+          "attributes": {
+          }
+        },
+        "N1": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/home/yongfu/proj/sfq-lab/projects/SCE-benchmarks/ISCAS/strashed/c17.v:2.9-2.11"
+          }
+        },
+        "N2": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/home/yongfu/proj/sfq-lab/projects/SCE-benchmarks/ISCAS/strashed/c17.v:2.14-2.16"
+          }
+        },
+        "N22": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "/home/yongfu/proj/sfq-lab/projects/SCE-benchmarks/ISCAS/strashed/c17.v:3.10-3.13"
+          }
+        },
+        "N23": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "/home/yongfu/proj/sfq-lab/projects/SCE-benchmarks/ISCAS/strashed/c17.v:3.16-3.19"
+          }
+        },
+        "N3": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "/home/yongfu/proj/sfq-lab/projects/SCE-benchmarks/ISCAS/strashed/c17.v:2.19-2.21"
+          }
+        },
+        "N6": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "/home/yongfu/proj/sfq-lab/projects/SCE-benchmarks/ISCAS/strashed/c17.v:2.24-2.26"
+          }
+        },
+        "N7": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "/home/yongfu/proj/sfq-lab/projects/SCE-benchmarks/ISCAS/strashed/c17.v:2.29-2.31"
+          }
+        }
+      }
+    }
+  }
+}

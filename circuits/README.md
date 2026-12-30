@@ -1,16 +1,6 @@
-# Demonstration Circuit 3: Optimal Pipelined ISCAS-85 c432 Benchmark & 32-bit Priority Encoder
+# Sample Circuits & ColdFlux RSFQlib v2.1 PTL Cell Library
 
-[![Circuit: ISCAS c432 & Priority Encoder](https://img.shields.io/badge/Circuit-c432%20%2B%2032b%20Encoder-indigo.svg)]()
-[![Method: PBMap + MILP](https://img.shields.io/badge/Method-PBMap%20%2B%20MILP-10b981.svg)]()
-[![Metric: Zero Race Hazards](https://img.shields.io/badge/Race%20Hazards-0-brightgreen.svg)]()
-
-This directory contains the paired demonstration circuit for **`FluxSynth`** (Tool 3).
-
-## Circuit Overview
-1. **Pipelined ISCAS-85 c432 Benchmark (27-channel interrupt controller):**
-   - Synthesized from behavioral Verilog into Majority-Inverter Graph (MIG) representation.
-   - Decomposed and path-balanced using PBMap fanout-aware cut matching.
-   - Minimal DFF insertion verified via Mixed-Integer Linear Programming (MILP) balancing.
-2. **32-Bit Cryogenic Priority Encoder:**
-   - Deeply pipelined GLP architecture for ultra-high-speed event handling ($> 40\text{ GHz}$).
-   - Balances all 32 reconvergent data paths with minimal buffer overhead.
+- `mitll_sfq5ee_cells.inc`: Calibrated ColdFlux RSFQlib v2.1 PTL standard cell definitions (`AND2T`, `OR2T`, `XORT`, `XNORT`, `NOTT`, `DFFT`, `SPLIT`, `JTLT`) for MIT-LL SFQ5ee.
+- `c17.v` / `c17.json` / `c17_mitll.cir`: ISCAS-85 `c17` RTL, Yosys JSON, and FluxSynth v2.0 dual-legalized JoSIM SPICE deck (25 GHz, 32/32 exhaustive verification).
+- `adder1.json` / `adder1_mitll.cir`: 1-bit full adder Yosys JSON and FluxSynth v2.0 dual-legalized JoSIM SPICE deck (25 GHz, 8/8 exhaustive verification).
+- `c432_mitll.cir`: ISCAS-85 `c432` (27-channel interrupt controller) synthesized via EPFL Mockturtle XAG + FluxSynth v2.0 Exact Dual Min-Cost Flow + Dual-Constraint Setup/Hold Legalizer (20 GHz, bit-exact JoSIM v2.7 verified).

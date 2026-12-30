@@ -1,54 +1,31 @@
 #!/usr/bin/env bash
-set -e
+# FluxSynth v2.0 Open-Source Quick-Start Build, Unit Test & Sample Synthesis Script
+set -euo pipefail
 
-CLI_BIN=""
-TEST_BIN=""
+echo "================================================================"
+echo "  FluxSynth v2.0: Building C++20 Engine from Source (CMake)"
+echo "================================================================"
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
 
-if [ -f "./bin/fluxsynth-cli" ]; then
-    CLI_BIN="./bin/fluxsynth-cli"
-    TEST_BIN="./bin/test_fluxsynth"
-elif [ -f "../build_linux/fluxsynth-cli" ]; then
-    CLI_BIN="../build_linux/fluxsynth-cli"
-    TEST_BIN="../build_linux/test_fluxsynth"
-elif [ -f "./build/fluxsynth-cli" ]; then
-    CLI_BIN="./build/fluxsynth-cli"
-    TEST_BIN="./build/test_fluxsynth"
+echo ""
+echo "[1/3] Running C++20 Unit Test Suite (ctest)..."
+ctest --test-dir build --output-on-failure
+
+echo ""
+echo "[2/3] Synthesizing Sample Circuits (c17, adder1) across Modes..."
+mkdir -p out
+./build/fluxsynth-cli -i circuits/c17.json -o out/c17_legal.cir --algo legal --pdk mitll_sfq5ee --fcap 4 --tclk 40.0 --vectors 32 --cell-inc ../circuits/mitll_sfq5ee_cells.inc --cec-verilog out/c17_cec.v --stats-json out/c17_stats.json
+./build/fluxsynth-cli -i circuits/adder1.json -o out/adder1_legal.cir --algo legal --pdk mitll_sfq5ee --fcap 4 --tclk 40.0 --vectors 8 --cell-inc ../circuits/mitll_sfq5ee_cells.inc --cec-verilog out/adder1_cec.v --stats-json out/adder1_stats.json
+
+echo ""
+echo "[3/3] Checking JoSIM v2.7 SPICE Simulation (if installed)..."
+if command -v josim-cli &>/dev/null; then
+    josim-cli -o out/c17_josim.csv out/c17_legal.cir >/dev/null
+    echo "  -> JoSIM v2.7 simulated out/c17_legal.cir cleanly!"
 else
-    echo "[ERROR] No binary found. Please check bin/fluxsynth-cli." >&2
-    exit 1
+    echo "  -> josim-cli not found in PATH; SPICE netlists exported to out/*.cir."
 fi
-
-chmod +x "${CLI_BIN}" "${TEST_BIN}" 2>/dev/null || true
-
-echo "========================================================"
-echo "  FluxSynth: High-Performance Superconducting Synthesizer"
-echo "========================================================"
-echo "[*] Using CLI binary: ${CLI_BIN}"
-echo ""
-
-echo "[*] Synthesizing ISCAS'85 c17 with PBMap [K-Feasible Cuts]..."
-${CLI_BIN} -i circuits/c17.v -o c17_pbmap.cir --algo pbmap
-
-echo ""
-echo "[*] Synthesizing ISCAS'85 c17 with Asynchronous BDD Pulse-Switch Logic..."
-${CLI_BIN} -i circuits/c17.v -o c17_bdd.cir --algo bdd
-
-echo ""
-echo "[*] Synthesizing ISCAS'85 c17 with Wave-Pipelined DSFQ..."
-${CLI_BIN} -i circuits/c17.v -o c17_dsfq.cir --algo dsfq
-
-echo ""
-echo "[*] Synthesizing ISCAS'85 c17 with Majority-Inverter Graph AQFP..."
-${CLI_BIN} -i circuits/c17.v -o c17_mig.cir --algo mig
-
-# Cleanup temporary sample outputs
-rm -f c17_pbmap.cir c17_bdd.cir c17_dsfq.cir c17_mig.cir 2>/dev/null || true
-
-echo ""
-echo "[*] Running built-in self-test suite on precompiled binary..."
-${TEST_BIN}
-
-echo ""
-echo "========================================================"
-echo "  [SUCCESS] All sample syntheses & regressions passed!"
-echo "========================================================"
+echo "================================================================"
+echo "  DONE! Outputs written to out/"
+echo "================================================================"

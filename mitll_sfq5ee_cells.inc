@@ -1167,3 +1167,58 @@ X2 n1 cd CLK s1 XORT
 Xdsum1 s1 CLK SUM DFFT
 X3 a2 b2 c2 CLK COUT MAJ3
 .ends FAT
+
+.subckt JTLT_PROBE A BIAS Q QJJ GND
+.param Phi0=2.067833848E-15
+.param B0=1
+.param Ic0=0.0001
+.param IcRs=100u*6.859904418
+.param B0Rs=IcRs/Ic0*B0
+.param Rsheet=2 
+.param Lsheet=1.13e-12 
+.param LP=0.2p
+.param ICreceive=1.6
+.param ICtrans=2.5
+.param Lptl=2p
+.param LB=2p
+.param BiasCoef=0.7
+.param RD=1.36
+.param B1=ICreceive
+.param B2=ICtrans/1.25
+.param B3=ICtrans
+.param IB1=B1*Ic0*BiasCoef
+.param IB2=(B2+B3)*Ic0*BiasCoef
+.param L1=Lptl
+.param L2=Phi0/(2*B1*Ic0)
+.param L3=(Phi0/(2*B2*Ic0))/2
+.param L4=L3
+.param L5=Lptl
+.param LP1=LP
+.param LP2=LP
+.param LP3=LP
+.param LB1=LB
+.param LB2=LB
+.param RB1=B0Rs/B1   
+.param RB2=B0Rs/B2
+.param RB3=B0Rs/B3
+.param LRB1=(RB1/Rsheet)*Lsheet+LP
+.param LRB2=(RB2/Rsheet)*Lsheet+LP
+.param LRB3=(RB3/Rsheet)*Lsheet+LP
+B1 6 0 jjmit area=B1
+B2 9 0 jjmit area=B2
+B3 12 0 jjmit area=B3
+IB1 0 18 pwl(0 0 5p IB1)
+IB2 0 19 pwl(0 0 5p IB2)
+L1 a 6 L1
+L2 6 9 L2
+L3 9 16 L3
+L4 16 12 L4
+L5 12 17 L5
+LB1 6 18 LB1
+LB2 16 19 LB2
+RB1 6 0 RB1
+RB2 9 0 RB2
+RB3 12 0 RB3
+RD 17 q RD
+R_sense 12 QJJ 1e-3
+.ends JTLT_PROBE

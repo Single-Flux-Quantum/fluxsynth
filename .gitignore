@@ -1,8 +1,7 @@
-# Build / Temp artifacts
 build/
-*.tmp
+out/
 *.log
-*.o
-*.a
+*.csv
+*.aig
+__pycache__/
 .DS_Store
-Thumbs.db
